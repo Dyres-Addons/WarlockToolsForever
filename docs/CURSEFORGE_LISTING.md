@@ -15,8 +15,8 @@ tested.
 | Author shown | Dyre, set through the CurseForge account's username |
 | License | MIT License |
 | Logo | artwork/warlock-tools-forever-logo.png (1024 x 1024) |
-| Source | https://github.com/jbedworth/WarlockToolsForever |
-| Issues | https://github.com/jbedworth/WarlockToolsForever/issues |
+| Source | https://github.com/Dyres-Addons/WarlockToolsForever |
+| Issues | https://github.com/Dyres-Addons/WarlockToolsForever/issues |
 | Donation | Ko-fi, https://ko-fi.com/dyre_janelle (the project's Donation field) |
 | Relations | Dyre's Toolkit (`dyres-toolkit`), Dyre's Shields Up (`dyres-shields-up`), Dyre's Buff Reminders (`dyres-buff-reminders`), and Dyre's Debuff Tracker (`dyres-debuff-tracker`, project 1777574), Required Dependency (1.3.0: the shield display, cooldown chimes, Nightfall sound, and Demon Armor reminder moved to the first two; 1.11.0: the DoT tracker, DoT damage prediction, the smart curse, and the Control bar moved to Dyre's Debuff Tracker; Dyre's Sounds is no longer needed); Weapon Skills Forever (`weapon-skills-forever`), Optional Dependency. Each CI upload sends them (`RELATIONS` in scripts/publish_curseforge.py); set them on the project too if the form asks. |
 
@@ -100,5 +100,5 @@ Let me know what you think! Questions, ideas, or bugs go in the comments.
 
 Dyre's AddOns are free. If you enjoy them, you can support them on Ko-fi: https://ko-fi.com/dyre_janelle
 
-Source and issues (MIT): https://github.com/jbedworth/WarlockToolsForever
+Source and issues (MIT): https://github.com/Dyres-Addons/WarlockToolsForever
 ```

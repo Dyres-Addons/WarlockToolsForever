@@ -17,7 +17,7 @@ from publish_curseforge import PublishError
 
 COMMIT = "a" * 40
 TAG = "v1.2.3-beta"
-REPO = "jbedworth/WarlockToolsForever"
+REPO = "Dyres-Addons/WarlockToolsForever"
 
 
 class ProvenanceTests(unittest.TestCase):

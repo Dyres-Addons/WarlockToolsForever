@@ -690,7 +690,7 @@ Dyre's frame a Toolkit widget.
   prediction block's stripes went to Dyre's Toolkit 2.4.0 with its drawing;
   the shield textures to Dyre's Shields Up in 1.3.0); add none without
   agreement.
-- Git origin: git@github.com:jbedworth/WarlockToolsForever.git. Inspect Git
+- Git origin: git@github.com:Dyres-Addons/WarlockToolsForever.git. Inspect Git
   state before acting and preserve user work. Text is LF under .gitattributes.
 
 ## Client and API verification
