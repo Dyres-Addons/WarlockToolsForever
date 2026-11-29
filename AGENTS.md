@@ -680,8 +680,7 @@ Dyre's frame a Toolkit widget.
   dated status reports or test-result logs to the docs; CHANGELOG.md is the
   release record.
 - The project uses the MIT License. The public author name is `Dyre` (TOC
-  `## Author`, login banner, listings); LICENSE keeps the legal name, John
-  Bedworth, and the release builder requires that exact notice.
+  `## Author`, login banner, listings); LICENSE holds the name Dyre, and the release builder requires that exact notice.
 - The TOC has `## Group: DyresToolkit`, so the in-game AddOn list nests WTF
   under Dyre's Toolkit with the rest of the family. It keeps
   `## Category: Warlock`, which groups WTF only when the toolkit is missing;
