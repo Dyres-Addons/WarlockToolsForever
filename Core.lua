@@ -44,7 +44,7 @@ end
 -- Map AddOn restriction. Shard deletion and the Healthstone trade check it at
 -- each call and wait instead.
 --
--- 1.12.2 (John: "Try delete under Map"): the hard part (combat and the first
+-- 1.12.2 (Dyre: "Try delete under Map"): the hard part (combat and the first
 -- four) and the Map part are separate, because a dungeon may set Map for the
 -- whole visit and it is not known whether Map blocks DeleteCursorItem. Only the
 -- right-click trim tries under Map alone; everything else waits as before.
@@ -117,7 +117,7 @@ end
 
 -- Features that moved out of WTF (author-approved): in 1.3.0 the shield
 -- display to Dyre's Shields Up, and the cooldown chimes, the Nightfall sound,
--- and the Demon Armor reminder to Dyre's Buff Reminders; in 1.11.0 (John,
+-- and the Demon Armor reminder to Dyre's Buff Reminders; in 1.11.0 (Dyre,
 -- 2026-11-20: "Yes, full move") the DoT tracker, the nameplate DoT dots, DoT
 -- damage prediction, the smart curse, and the Control bar with its macros
 -- and announcements to Dyre's Debuff Tracker. CurseForge lists them as
@@ -172,7 +172,7 @@ local function Metadata(field)
     end
 end
 
--- Dyre's Toolkit 2.14.0's "Welcome messages at login" (John, 2026-11-23: "A:
+-- Dyre's Toolkit 2.14.0's "Welcome messages at login" (Dyre, 2026-11-23: "A:
 -- one Toolkit switch"): false hides the banner and the ready line only; errors
 -- and problems always show. Without the function (an older Toolkit, or none),
 -- the banner shows as before.
@@ -273,7 +273,7 @@ function WTF.SanitizeShardLow(value)
     return math.max(WTF.SHARD_LOW_MIN, math.min(WTF.SHARD_LOW_MAX, value))
 end
 
--- The Stones bar's and the shard counter's size, in percent (John,
+-- The Stones bar's and the shard counter's size, in percent (Dyre,
 -- 2026-11-12, from a player comment; as the control bar's Bar size).
 WTF.FRAME_SCALE_MIN = 50
 WTF.FRAME_SCALE_MAX = 150
@@ -291,7 +291,7 @@ end
 -- Chat messages longer than this are cut by the client.
 WTF.ANNOUNCE_MAX_LENGTH = 255
 
--- Plain texts that never name the AddOn (John, 2026-11-28, after a player
+-- Plain texts that never name the AddOn (Dyre, 2026-11-28, after a player
 -- uninstalled over texts that "advertised the addon": "Tone down the flair a
 -- bit too"). %Z leaves room for long zone names.
 WTF.ANNOUNCE_DEFAULTS = {
@@ -433,7 +433,7 @@ function WTF.SanitizeDB(db)
     return db
 end
 
--- Dyre's Toolkit Profile (Toolkit 2.10.0; John, 2026-11-17: "one place to go
+-- Dyre's Toolkit Profile (Toolkit 2.10.0; Dyre, 2026-11-17: "one place to go
 -- to persist your profile"). WTF keeps its live settings in
 -- WarlockToolsForeverDB; the Toolkit keeps this character's copy, copies from
 -- another character or the Defaults, and exports and imports it. Not in the
@@ -568,7 +568,7 @@ local function InstallInputHooks()
     WorldFrame:HookScript("OnMouseDown", OnInput)
 end
 
--- Toolkit 2.20.0's short outline label (OUTLINE_LABEL_VERSION 1; John: "you
+-- Toolkit 2.20.0's short outline label (OUTLINE_LABEL_VERSION 1; Dyre: "you
 -- missed the soul shard widget"): "<short name>: <frame name>" on the
 -- outline, the move instructions as a tooltip while unlocked, and the label
 -- kept on screen.
@@ -585,7 +585,7 @@ local labelPlacers = {}
 -- (author-approved). A plain child, so it can show and hide also in combat.
 -- name: the frame's name for players; tips: more tooltip lines for the
 -- toolkit's label, one plain sentence each. Without the toolkit's label, the
--- name alone (John: "It's still way too crowded").
+-- name alone (Dyre: "It's still way too crowded").
 function WTF.CreateMover(frame, name, tips)
     local mover = CreateFrame("Frame", nil, frame, "BackdropTemplate")
     -- On its frame's strata, so the outline is never under what covers it.

@@ -199,7 +199,7 @@ local function Setup(widget)
     end
 end
 
--- Which AddOn an outline belongs to (2.17.0; John, 2026-11-27, two
+-- Which AddOn an outline belongs to (2.17.0; Dyre, 2026-11-27, two
 -- "Warning messages" outlines in layout mode: "I can't tell what the top
 -- warning messages are from"): the AddOn's title, "Dyre's " said once, before
 -- the hint. The toolkit's own widgets have none.
@@ -288,7 +288,7 @@ end
 
 -- Button bars, horizontal or vertical (2.18.0; a CurseForge player asked for
 -- MTF's portal and conjure bars: "Is it possible to add an option to change
--- the portal and conjure bars from horizontal to vertical?"; John,
+-- the portal and conjure bars from horizontal to vertical?"; Dyre,
 -- 2026-11-27: a Toolkit feature for every button bar). The orientation is
 -- saved in the widget's store (`orientation`: "vertical", else horizontal),
 -- so it is in the AddOn's own settings and profile part.

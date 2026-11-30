@@ -18,11 +18,11 @@ their other classes ("virality"):
   Buff Reminders' (DBR). WTF ships none of them, and no sounds, so it no
   longer uses Dyre's Sounds. Do not bring any of them back: changes go to DSU
   or DBR through the coordinator. Proc overlays (Nightfall, Decimation) are
-  DSU's too (John, 2026-11-18: "DSU is the right home for our 'spell
-  activation overlays'"); WTF has none. John, 2026-11-20: every proc cue
+  DSU's too (Dyre, 2026-11-18: "DSU is the right home for our 'spell
+  activation overlays'"); WTF has none. Dyre, 2026-11-20: every proc cue
   moves from DSU to DBR (DBR 1.13.0, Toolkit 2.12.0), so WTF's code names
   no proc AddOn. The Procs page (was Alerts) follows the owner of the Toolkit kind
-  "proc:nightfall" (1.10.1, John: "Yes, fix it"): `WTF.ProcOwner(key)` is
+  "proc:nightfall" (1.10.1, Dyre: "Yes, fix it"): `WTF.ProcOwner(key)` is
   `KindOwner(PROC_KIND_PREFIX .. key)` when the Toolkit has both, else nil
   (a feature test, as DBR's `ProcOwner`; an AddOn that steps aside for
   SpellActivationOverlay makes no claim). One row, WTF's own button
@@ -50,7 +50,7 @@ their other classes ("virality"):
   <title> from CurseForge for <features>.", or
   "Enable <title> in the AddOn list ..." when `C_AddOns.GetAddOnInfo` shows it
   installed but not loadable (reason not "MISSING"). CurseForge only.
-- Settings sections (1.13.0; John, 2026-11-26: WTF "should surface every
+- Settings sections (1.13.0; Dyre, 2026-11-26: WTF "should surface every
   setting in the wrapped addon's settings, and just pass-through the setting
   to the wrapped addon"; 2026-11-27: "Fix the settings delegation in MTF and
   WTF"). WTF is a host: each moved page (DDT_PAGES, MOVED_PAGES: `section`,
@@ -60,10 +60,10 @@ their other classes ("virality"):
   live settings ("rows"); with the owner or its section missing, the toolkit
   draws the link ("link"); nil, the greyed note. Keys: DDT `tracker`, `dots`,
   `control`; DSU `shield`; DBR `chimes`, `procs`, `reminders` (no filters,
-  John 2026-11-27: "Let's add all the Warlock procs/alerts and reminders");
+  Dyre 2026-11-27: "Let's add all the Warlock procs/alerts and reminders");
   the Procs page also draws DDT `cues` (Demonic Brand) after DBR's procs
   (`also`), with its own link and primer, and its master follows Procs on the
-  top page. Page titles (John: "let's use the same name consistently
+  top page. Page titles (Dyre: "let's use the same name consistently
   everywhere"): `SettingsSectionTitle(addon, key)`, the owner's title, else
   WTF's word ("DoT Tracker", "DoTs", "Control", "Shield display", "Chimes", "Procs",
   "Reminders"; were "Cooldown Chimes", "Alerts", "Demon Armor"). WTF's own
@@ -73,7 +73,7 @@ their other classes ("virality"):
   below, which a plain link cannot do. Without AddSettingsSection (an older
   toolkit), every page stays as below. WTF registers no setting of its own
   for these features.
-- Primer box (1.13.0; John, 2026-11-27: when the AddOn is missing, "a message
+- Primer box (1.13.0; Dyre, 2026-11-27: when the AddOn is missing, "a message
   box on those panels telling people" what they get if they install it). Each
   moved page has `primer`: for a Warlock, what the AddOn adds there, then
   "Install <title> from CurseForge." Plain words, at most 300 characters (the
@@ -85,14 +85,14 @@ their other classes ("virality"):
   while DBR is not loaded (not joined and not `C_AddOns.IsAddOnLoaded`) and
   no AddOn owns "proc:nightfall". Only DBR claims that kind, so an owner
   cannot come later while DBR is missing.
-- Parts (1.13.0; John, 2026-11-27: "when the top-level is off, the settings
+- Parts (1.13.0; Dyre, 2026-11-27: "when the top-level is off, the settings
   that are controlling a disabled feature should be disabled too. Also, the
   top-level disable for each section should be on the top-level MTF panel",
   for WTF too). With `SETTINGS_SECTIONS_VERSION` 3 or later (`HasParts`), the
   top page has, after WTF's own switches, each moved section's top switch
   (`part = "master"`, no link or primer, in the sub-pages' order: DoT Tracker,
   DoTs, Control, Shield display, Chimes, Procs, DDT's cues, Reminders; DBR's "procs"
-  master is the proc engine's switch, John 2026-11-27: "Add the Procs master
+  master is the proc engine's switch, Dyre 2026-11-27: "Add the Procs master
   switch", which turns every proc cue off); the
   toolkit adds nothing for a missing owner or a section with no
   single top switch. Each sub-page asks for `part = "rest"`, with link and
@@ -127,9 +127,9 @@ their other classes ("virality"):
   WTF's did; the icon's place and size are not copied (DBR's author rule:
   "start fresh").
 
-### Moved to Dyre's Debuff Tracker in 1.11.0 (John, 2026-11-20)
+### Moved to Dyre's Debuff Tracker in 1.11.0 (Dyre, 2026-11-20)
 
-John: "Users of WTF should manage their DoT tracking features in DDT. The WTF
+Dyre: "Users of WTF should manage their DoT tracking features in DDT. The WTF
 DoT's settings pages should simply redirect users to DDT, where everything is
 now maintained and up to date. This includes DoT Colors, tracker panels,
 etc." Then: "Yes, full move". Lead (same day): the smart curse moves too (DDT
@@ -173,7 +173,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   "Opens Dyre's Debuff Tracker's settings for <features>." (player words,
   2026-11-27: no WTF versions or move history in what players read; the
   notes say "<name> (in <owner>)" and "Install <owner> from CurseForge for ...").
-- Tooltips (John, 2026-11-27: "every one of the tooltips seems to start with a
+- Tooltips (Dyre, 2026-11-27: "every one of the tooltips seems to start with a
   good one sentence description, but then has nonsensical follow-on text"):
   one plain sentence that says what the setting does; a second only when a
   player would lose something without it ("Turning this off deletes them.",
@@ -185,7 +185,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
 - One chat line only (lead, as MTF): DDT says in chat what it copied, so WTF
   says nothing of its own about the move; without DDT, only
   `ReportMovedFeatures`' install (or enable) line. A 1.11.0 test build saved
-  `db.ddtNotice` on John's test characters; nothing reads it.
+  `db.ddtNotice` on Dyre's test characters; nothing reads it.
 - Bindings.xml stays one release as a shim (lead-approved, 2026-11-20): it
   defines only `CLICK WarlockToolsForeverSmartCurse:LeftButton` (header and
   label "Smart curse (moved to Dyre's Debuff Tracker)" from Core.lua), with
@@ -194,7 +194,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   at once; whether the client keeps a key for an undefined command is not
   verified). Never create the button again. docs/RELEASE_PLAN.md says when
   and how to remove it; a test checks the one binding and no button. Its
-  `category` is "Dyre's AddOns" (1.13.0; John: ours "should not be there" in
+  `category` is "Dyre's AddOns" (1.13.0; Dyre: ours "should not be there" in
   the AddOns section; Keybindings.lua 189-229: a category makes the
   collapsible section, a header only a blank gap), as Toolkit 2.16.0's tank
   bindings; keys are saved by binding name, so a bound key stays.
@@ -209,18 +209,18 @@ announcements go with the Control bar (the 2026-10-30 decision).
   icon and the carried count, outlined: green at or above the limit, red at
   or below the Low shard warning setting (0-10, default 2, author's choice),
   white between. "Shard counter size" (`shards.counterScale`, percent 50-150,
-  step 5, default 100; John, 2026-11-12, from a player comment) scales it,
+  step 5, default 100; Dyre, 2026-11-12, from a player comment) scales it,
   keeping its center (`ScaleKeepingCenter`, which saves the place); a plain
   frame, so also in combat. The scale is set before the saved place.
   Updates on `BAG_UPDATE_DELAYED` and limit changes; on by default, with a
   show switch; it moves with the one lock below; its place is saved per
   character and reset by `/wtf reset`. It keeps UIParent's strata, MEDIUM
-  (the Stones bar too): HIGH covered the Settings panel on Classic Era (John:
+  (the Stones bar too): HIGH covered the Settings panel on Classic Era (Dyre:
   "it now renders on top of dialogs"). Its gold outline takes its frame's
   strata (`WTF.CreateMover`). At the old default (CENTER -260,-160) it sat
   under Shadowed Unit Frames' player frame (also MEDIUM) and could not be
   grabbed, so the default place moved instead. Its default
-  place is a fraction of UIParent, 55% across and 42% up (John: "near the
+  place is a fraction of UIParent, 55% across and 42% up (Dyre: "near the
   center of the screen, about 50-60% across"), so it holds at any resolution
   and UI scale, clear of the player and target frames of the default UI and
   unit frame AddOns.
@@ -284,7 +284,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   count, combat, restriction), each deletion (slot, count and keep count
   before it), each gain with the keep count after it, and `inInstance` and
   `instanceKeep`.
-- Instances (John, 2026-11-15, after a player in Orgrimmar kept 22 shards over
+- Instances (Dyre, 2026-11-15, after a player in Orgrimmar kept 22 shards over
   a limit of 16, with no gain logged since login: "if the user leaves a
   dungeon, let's check their shard count and trim it to the max set number"):
   on `PLAYER_ENTERING_WORLD` inside an instance (`IsInInstance()`), the keep
@@ -294,12 +294,12 @@ announcements go with the Control bar (the 2026-10-30 decision).
   it is cleared, so shards gained inside go on the next inputs, down to the
   limit, whatever kept them (a reload inside resets the keep count to the
   count; not confirmed which cause the players hit). Shards brought in stay
-  (John's raid case: bank shards for a raid). A shard traded inside is
+  (Dyre's raid case: bank shards for a raid). A shard traded inside is
   trimmed too (no bank or mail inside). With deletion off or stopped, nothing
   is saved and the value is cleared, so turning it on deletes nothing.
   Repaired on load (`WTF.SanitizeInstanceKeep`: a whole number 0-1000, else
   nil).
-- Trim on request (1.12.0; John, 2026-11-21: "Yes, build it"; Wrathetic on
+- Trim on request (1.12.0; Dyre, 2026-11-21: "Yes, build it"; Wrathetic on
   CurseForge asked to free bag space in dungeons): a right-click on the shard
   counter (`OnMouseUp` with "RightButton" on the plain frame; the left button
   still drags) calls `WTF.TrimShards`. With none above the limit, one line and
@@ -321,7 +321,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   ones go); the trim ends when the count reaches the keep count. Whether a
   right-click on a plain frame allows `DeleteCursorItem` is not confirmed in
   client (TESTING.md); if not, the first shard goes on the next input.
-- Trim under Map (1.12.2; John: "Try delete under Map"; Wrathetic, Shadowfang
+- Trim under Map (1.12.2; Dyre: "Try delete under Map"; Wrathetic, Shadowfang
   Keep, out of combat: every right-click said "go after combat"). Core splits
   `WTF.HardRestricted()` (combat, affecting combat true or secret, Combat,
   Encounter, ChallengeMode, PvPMatch) from `WTF.MapRestricted()` (Map; a
@@ -348,7 +348,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
 ### Stones (built)
 
 - A movable bar (`WarlockToolsForeverStones`, gold border, brown background;
-  "Stones bar size", `stones.scale`, percent 50-150, step 5, default 100, John,
+  "Stones bar size", `stones.scale`, percent 50-150, step 5, default 100, Dyre,
   2026-11-12: scaled keeping its center, out of combat only, as its secure
   buttons make it protected; a change in combat waits for
   `PLAYER_REGEN_ENABLED`; the scale is set before the saved place)
@@ -381,7 +381,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   silently turned the macros off in client. Missing macro APIs are reported
   once. "Keep stone macros"
   (default on) turned off deletes them.
-- Spellstone and Firestone (built, unreleased; John, 2026-11-28): on Forever
+- Spellstone and Firestone (built, unreleased; Dyre, 2026-11-28): on Forever
   both are main-hand weapon imbues (60 min), not Classic's off-hand items
   (Blizzard's Rogue and Warlock class deep dive; Good-to-Go's Forever data,
   from this client's tables). Spellstone: spells 2362, 17727, 17728 make
@@ -394,7 +394,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   out again out of combat when one changes. A stone not learned shows
   greyed (desaturated) with its learn level in the tooltip, never hidden.
   No macros and no chat reminders for these stones.
-- The ready glow (John, 2026-11-28: "Once created and one is in your bag and
+- The ready glow (Dyre, 2026-11-28: "Once created and one is in your bag and
   it's not applied, we show the 'glow' reminder around the icon in the
   bar"): a button glows while you carry that stone, know it, and the main
   hand has neither stone's enchant. Enchant IDs in Stones.lua's
@@ -412,7 +412,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
 - Healthstones are unique per rank, so the create rank skips ranks already
   carried for the next lower one (author-approved, as Connoisseur does), still
   within a friendly target's level. Soulstones are not downranked: a Warlock
-  can carry only one Soulstone in total, of any rank (John, 2026-11-27: "you
+  can carry only one Soulstone in total, of any rank (Dyre, 2026-11-27: "you
   can't carry more than one of any rank. they don't work like healthstones").
 - Secure attributes and the bar's visibility change only out of combat;
   changes in combat wait for `PLAYER_REGEN_ENABLED`. The bar drags out of
@@ -456,7 +456,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   whisper (only
   verified advice; the accept-blocking rules are unverified), Soulstone group
   line, Soulstone whisper, and Healthstone gift whisper. The default texts
-  are plain and never name the AddOn (John, 2026-11-28, reversing the earlier
+  are plain and never name the AddOn (Dyre, 2026-11-28, reversing the earlier
   credit after a player uninstalled over texts that "advertised the addon":
   "Tone down the flair a bit too"; he approved each text, in
   `WTF.ANNOUNCE_DEFAULTS`). Saved texts equal to any earlier default
@@ -465,7 +465,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   AddOn. Group means raid, else
   party, else nothing; Say is optional. SAY outdoors needs a hardware event and
   the success event is not one, so a blocked Say is reported once.
-- Never a whisper to yourself (1.13.0; John, 2026-11-27: a Soulstone on
+- Never a whisper to yourself (1.13.0; Dyre, 2026-11-27: a Soulstone on
   himself, "Locus Stormshadow", was whispered to him and shown as sent and
   received). Announce.lua's SendChat drops every WHISPER whose target
   `IsSelfName` says is you: "First", "First-Last", or "First Last" (spaces
@@ -523,9 +523,9 @@ announcements go with the Control bar (the 2026-10-30 decision).
   grid, its top-level page, and its own lock messages, and it says once at
   login to install (or update) Dyre's Toolkit, naming only CurseForge.
 
-### Dyre's Toolkit Profile (built, unreleased; John, 2026-11-17)
+### Dyre's Toolkit Profile (built, unreleased; Dyre, 2026-11-17)
 
-John: "start working on the global "all Dyre addons settings" syncing with
+Dyre: "start working on the global "all Dyre addons settings" syncing with
 DT's profile, so there is one place to go to persist your profile." The
 Toolkit owns the profile (docs/PROFILES.md in DyresToolkit, 2.10.0): one per
 character, no switching, copy from another character or the Defaults,
@@ -557,9 +557,9 @@ WarlockToolsForeverDB, with no per-AddOn Profile section.
   of combat (`ApplyStonesProfile`; in combat, at `PLAYER_REGEN_ENABLED`), and
   its macros; the grid. A copy is refused in combat by the toolkit.
 
-### Stones bar as a Toolkit widget (1.14.0; John, 2026-11-27; lead-approved B)
+### Stones bar as a Toolkit widget (1.14.0; Dyre, 2026-11-27; lead-approved B)
 
-A CurseForge player on MTF asked for vertical bars; John made horizontal and
+A CurseForge player on MTF asked for vertical bars; Dyre made horizontal and
 vertical button bars a Toolkit feature (Toolkit 2.18.0, `BAR_LAYOUT_VERSION`
 1), and the family plan (2026-10-20: "all the widget layout, snapping,
 modifier key move rules, etc., centralized in Dyre's Tools") makes every
@@ -654,7 +654,7 @@ Dyre's frame a Toolkit widget.
   wait for.
   Commands parses `/wtf`; Core owns saved settings and their defaults, the
   login banner (hidden, with its ready line, when Dyre's Toolkit 2.14.0's
-  `ShowWelcome()` returns false; John, 2026-11-23: "A: one Toolkit switch";
+  `ShowWelcome()` returns false; Dyre, 2026-11-23: "A: one Toolkit switch";
   errors and problems always show; no WTF switch), class and install checks,
   slash conflict reporting, and startup, and the moved-feature lines; Layout owns snapping; Shards, Stones,
   and Announce own their modules; Probe owns
@@ -665,7 +665,7 @@ Dyre's frame a Toolkit widget.
   ../DyresToolkit when that
   folder exists, else (as in
   CI, or with `WTF_TOOLKIT_COPY=1`) from the copy in tests/toolkit, and
-  prints which. No test requires the copy to match the Toolkit (John: a
+  prints which. No test requires the copy to match the Toolkit (Dyre: a
   byte-identical test is the wrong test for a shared resource); refresh the
   copy when the Toolkit's interface changes.
 - tests/run.lua holds the Lua 5.1 mock suite. tests/test_*.py cover the release
@@ -745,13 +745,13 @@ Dyre's frame a Toolkit widget.
   fails if any runtime file the TOC lists calls `AddShownPredicate`.
 - The Options search error "ADDON FORBIDDEN: IsUserOAuthed()" (Drasi on
   CurseForge, 2026-11-27) is a Blizzard bug, not ours, and removing the shown
-  predicates did not fix it. John's taint log (2026-11-27) blames
+  predicates did not fix it. Dyre's taint log (2026-11-27) blames
   DyresToolkit with no line of ours running during the search, and
   QuestieTrace triggers the same error with every Dyre's AddOn off. Blizzard's
   search reads the data of AddOn rows on vertical-layout settings pages
   (data that AddOn code wrote is tainted), then inits its own Discord
   sign-in row in the same run; canvas pages, such as Ace's, are skipped. Any
-  AddOn with a vertical-layout page triggers it. John reported it to
+  AddOn with a vertical-layout page triggers it. Dyre reported it to
   Blizzard.
 - On an unsupported client, another class, or a mixed install, disable the
   AddOn and report the reason once at login.

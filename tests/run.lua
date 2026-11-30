@@ -1666,7 +1666,7 @@ test("player texts: link tooltips and notes say what they open, with no WTF vers
     equal(all:find("moved there", 1, true), nil, "login lines")
 end)
 test("player texts: every WTF setting tooltip is one plain sentence, two at most", function()
-    -- John, 2026-11-27: one sentence that says what it does; no follow-on text.
+    -- Dyre, 2026-11-27: one sentence that says what it does; no follow-on text.
     for _, options in ipairs({{}, {toolkit = true}, {toolkit = true, toolkitMissing = "AddSettingsLink"}}) do
         local state = fixture(options)
         for name, page in pairs(state.categories) do
@@ -1768,7 +1768,7 @@ test("the Shield, Cooldown Chimes, Alerts, and Demon Armor pages link to the Add
     equal(#procs.initializers, 0, "Procs: nothing but its row")
 end)
 
--- The move to Dyre's Debuff Tracker (1.11.0; John, 2026-11-20: "Yes, full move").
+-- The move to Dyre's Debuff Tracker (1.11.0; Dyre, 2026-11-20: "Yes, full move").
 test("the DoT Tracker, DoTs, and Control pages each open Dyre's Debuff Tracker, in their old places", function()
     local opened = {}
     local state = fixture({toolkit = true, members = {{addon = "DyresDebuffTracker", title = "Dyre's Debuff Tracker",
@@ -1843,7 +1843,7 @@ test("the Bindings.xml shim keeps only the old smart curse command, with no butt
     equal(names[1], "CLICK WarlockToolsForeverSmartCurse:LeftButton")
     contains(text, 'header="WARLOCKTOOLSFOREVER"')
     contains(text, "A later WTF release removes this file")
-    -- 1.13.0 (John: ours "should not be there" under AddOns): the category
+    -- 1.13.0 (Dyre: ours "should not be there" under AddOns): the category
     -- makes the section, so every binding names "Dyre's AddOns", none ADDONS.
     local categories = {}
     for category in text:gmatch('<Binding%s[^>]-category="([^"]*)"') do categories[#categories + 1] = category end
@@ -2064,7 +2064,7 @@ test("Nightfall: an older Toolkit (no PROC_KIND_PREFIX or KindOwner) keeps Dyre'
     local none = fixture({nightfallOwner = false, noSharedToolkit = true})
     equal(none.wtf.ProcOwner("nightfall"), nil, "no Toolkit")
 end)
--- 1.13.0 (John, 2026-11-26: WTF "should surface every setting in the wrapped
+-- 1.13.0 (Dyre, 2026-11-26: WTF "should surface every setting in the wrapped
 -- addon's settings, and just pass-through the setting to the wrapped addon").
 local SECTION_PAGES = {
     {"DoT Tracker", "DyresDebuffTracker", "tracker"},
@@ -2162,7 +2162,7 @@ test("sections: without SettingsSections the toolkit decides for the Nightfall p
     contains(rows[3].primer, "Demonic Brand")
     equal(rows[4].name, "Debuff Cues")
 end)
--- One name per section (John, 2026-11-27: "let's use the same name
+-- One name per section (Dyre, 2026-11-27: "let's use the same name
 -- consistently everywhere"): the owner's title, else WTF's word.
 test("names: each moved page takes its owner's section title, else the same word", function()
     local plain = fixture({toolkit = true, sections = {}})
@@ -2220,7 +2220,7 @@ test("sections: an older toolkit (no AddSettingsSection) keeps the moved pages e
     equal(shownNightfall(state).buttonText, "Open Proc settings")
     equal(state.categories["Shield display"].headings[1].buttonText, "Open Shield settings")
 end)
--- The primer box (John, 2026-11-27: when the AddOn is missing, tell "people
+-- The primer box (Dyre, 2026-11-27: when the AddOn is missing, tell "people
 -- what they get if they install it").
 local PRIMER_OWNERS = {DyresDebuffTracker = "Dyre's Debuff Tracker", DyresShieldsUp = "Dyre's Shields Up",
     DyresBuffReminders = "Dyre's Buff Reminders"}
@@ -2267,7 +2267,7 @@ test("primer: the Nightfall page's proc owner rows draw it while Dyre's Buff Rem
     local joined = fixture({toolkit = true, sections = {}, nightfallOwner = false, members = members({})})
     equal(#nightfallRows(joined), 1, "joined: no primer")
 end)
--- Parts (SETTINGS_SECTIONS_VERSION 3; John, 2026-11-27: "the top-level
+-- Parts (SETTINGS_SECTIONS_VERSION 3; Dyre, 2026-11-27: "the top-level
 -- disable for each section should be on the top-level MTF panel").
 local function callsWithPart(state, part)
     local list = {}
@@ -2779,7 +2779,7 @@ test("a deletion blocked out of combat puts the shard back, reports once, and st
     equal(state.count(), 8, "no more deletions until /reload")
     equal(#state.messages, 1)
 end)
--- John's bags in client: a full 14-slot soul bag in the reagent slot (bag 5),
+-- Dyre's bags in client: a full 14-slot soul bag in the reagent slot (bag 5),
 -- so new shards land in an ordinary bag (bag 3).
 local function fullSoulBag()
     local bags = {
@@ -2814,7 +2814,7 @@ test("with a full soul bag, shards created in another bag are deleted there", fu
     equal(state.bags[3].items[2], nil)
     equal(#state.bags[5].items, 14, "the soul bag is untouched")
 end)
--- John's second test: one Drain Soul kill created two shards at once above a
+-- Dyre's second test: one Drain Soul kill created two shards at once above a
 -- full soul bag, and only one was deleted.
 local function twoShardKill(arrive)
     local state = fullSoulBag()
@@ -2957,7 +2957,7 @@ test("using shards lowers the keep count, so new ones above the limit go", funct
     for _ = 1, 3 do state.press() end
     equal(state.count(), 14, "one of the two is within the limit")
 end)
--- John, 2026-11-15: a player kept extra shards from a dungeon; leaving one
+-- Dyre, 2026-11-15: a player kept extra shards from a dungeon; leaving one
 -- trims what was gained inside, and keeps what was brought in.
 local function enterInstance(state, inside)
     state.inInstance = inside
@@ -3053,7 +3053,7 @@ test("debug_shards shows each deletion with the count and keep count before it",
     contains(text, "gain 0.0s ago +1 count=15 keep=14 created=true")
 end)
 test("a pickup that takes nothing waits for the next input instead of stopping deletion", function()
-    -- John's test: two shards created above a full soul bag, none deleted,
+    -- Dyre's test: two shards created above a full soul bag, none deleted,
     -- and debug_shards said blocked=true combatBlocked=false.
     local state = fullSoulBag()
     state.channel(8288)
@@ -3181,7 +3181,7 @@ test("deletion reports can be turned off", function()
     equal(#state.messages, 0)
 end)
 
--- Trim on request (1.12.0; John: "Yes, build it"): a right-click on the
+-- Trim on request (1.12.0; Dyre: "Yes, build it"): a right-click on the
 -- shard counter deletes every shard above the limit, the first in the click.
 local function rightClickCounter(state, button)
     local counter = state.wtf.shardCounter
@@ -3330,7 +3330,7 @@ test("trim: debug_shards shows the trim while it runs", function()
     contains(table.concat(state.messages, "|"), "keep=14 source=soul bag enabled=true trimming=true")
 end)
 
--- 1.12.2 (John: "Try delete under Map"; Wrathetic: every right-click in
+-- 1.12.2 (Dyre: "Try delete under Map"; Wrathetic: every right-click in
 -- Shadowfang Keep said "go after combat"): under the Map restriction alone the
 -- trim tries once; whether Map blocks DeleteCursorItem is not known in client.
 local MAP_LINE = "WTF: The game does not let AddOns delete items in this dungeon. Shards above your limit go when you "
@@ -4303,7 +4303,7 @@ test("weapon stones: each button's switch saves, and the bar lays out again out 
         state.wtf.db.stones.enabled = true
     end
 end)
--- The ready glow (John, 2026-11-28), from the Toolkit's main-hand read.
+-- The ready glow (Dyre, 2026-11-28), from the Toolkit's main-hand read.
 local function glowFixture(extra)
     local options = {toolkit = true, weapons = true, known = {[6366] = true, [17951] = true},
         carried = {[1254] = 1}, mainHand = {has = false}}
@@ -4507,7 +4507,7 @@ test("the default texts are plain and never name the AddOn", function()
     end
     equal(count, 7)
 end)
--- Every earlier default, credited or not, by key (John, 2026-11-28).
+-- Every earlier default, credited or not, by key (Dyre, 2026-11-28).
 local OLD_DEFAULTS = {
     summonGroupText = {"Summoning >> %T << click please", "Summoning >> %T << click please - via Warlock Tools Forever (WTF)",
         "The ritual hungers! Click the portal to drag >> %T << through the Twisting Nether - via Warlock Tools Forever (WTF)"},
@@ -4615,7 +4615,7 @@ test("a trade window long after the click, or from someone else, gets nothing", 
     state.emit("TRADE_SHOW")
     equal(state.tradeSlots[1], nil, "no request pending")
 end)
--- 1.7.1 (John: the trade opened, and nothing went in, with no word): no stop
+-- 1.7.1 (Dyre: the trade opened, and nothing went in, with no word): no stop
 -- is silent, and /wtf debug_stones names each reason.
 local function tradeDebug(state)
     state.clear()
@@ -4670,7 +4670,7 @@ test("a refusal is logged with the AddOn the game named", function()
     contains(text, "ADDON_ACTION_BLOCKED WarlockToolsForever UNKNOWN()")
     contains(text, "place refused retry")
 end)
--- Dyre's Toolkit Profile (John, 2026-11-17): WTF's part of each character's profile.
+-- Dyre's Toolkit Profile (Dyre, 2026-11-17): WTF's part of each character's profile.
 local PROFILE_KEY = "Dyre - Forever"
 local function profileFixture(extra)
     local options = {toolkit = true, profiles = true}
@@ -4811,7 +4811,7 @@ test("profile: a bad part or a bad line changes nothing", function()
     equal(ok, nil, "never in combat")
     equal(state.wtf.db.shards.limit, 22)
 end)
--- The Stones bar as a Dyre's Toolkit widget (1.14.0; John, 2026-11-27: button
+-- The Stones bar as a Dyre's Toolkit widget (1.14.0; Dyre, 2026-11-27: button
 -- bars horizontal or vertical, a Toolkit feature, Toolkit 2.18.0).
 local ORIENTATION = "DYRE_WARLOCKTOOLSFOREVER_STONES_ORIENTATION"
 -- Two buttons, as before the weapon stones, unless a test turns them on.
@@ -4971,7 +4971,7 @@ test("widget: a profile copy places the Stones bar and lays it out from the prof
     local x, y = state.absCenter(bar)
     equal(math.abs(x - 400 * 0.8) < 0.01 and math.abs(y - 300 * 0.8) < 0.01, true, "the profile's place")
 end)
--- Short outline labels (Toolkit 2.20.0; John: "you missed the soul shard widget").
+-- Short outline labels (Toolkit 2.20.0; Dyre: "you missed the soul shard widget").
 test("outline: with Toolkit 2.20.0, the shard counter's outline gets the toolkit's short label", function()
     local state = stonesFixture({toolkit = true, outlineLabel = true})
     local toolkit = state.toolkit
@@ -5033,8 +5033,8 @@ test("widget: without Toolkit 2.18.0's button bars, the Stones bar is WTF's own,
         equal(bar.width, 174, "four buttons: the weapon stones are on by default")
     end
 end)
--- Hide empty DoT slots (John, 2026-11-17; Toolkit TRACKER_HIDE_EMPTY).
--- Sizes (John, 2026-11-12, from a player comment): percent, 50-150, step 5.
+-- Hide empty DoT slots (Dyre, 2026-11-17; Toolkit TRACKER_HIDE_EMPTY).
+-- Sizes (Dyre, 2026-11-12, from a player comment): percent, 50-150, step 5.
 test("the Stones bar and shard counter sizes are repaired and start at the saved size", function()
     for saved, expected in pairs({[73] = 75, [999] = 150, [10] = 50, [2.5] = 100, junk = 100}) do
         local state = fixture({db = {stones = {scale = saved}, shards = {counterScale = saved}}})
@@ -5298,7 +5298,7 @@ test("a Soulstone on yourself announces nothing, with or without your last name"
     equal(#state.sent, 2, "someone with your first name and another last name is someone else")
 end)
 test("never a whisper to yourself: Soulstone, summon, and Healthstone trade, in every name form", function()
-    -- John, 2026-11-27: a Soulstone on himself, Locus Stormshadow, was whispered to him.
+    -- Dyre, 2026-11-27: a Soulstone on himself, Locus Stormshadow, was whispered to him.
     local function whispers(state)
         local count = 0
         for _, sent in ipairs(state.sent) do
@@ -5396,7 +5396,7 @@ test("no runtime file calls AddShownPredicate on a settings row", function()
     end
 end)
 test("the Announce help names the page that has the Fear and Banish messages", function()
-    -- John, in client (1.14.0): the help sent players to "the Control page, in
+    -- Dyre, in client (1.14.0): the help sent players to "the Control page, in
     -- Dyre's Debuff Tracker", but WTF's own page is Crowd Control.
     local base = "%T is your target's full name, and %Z is your zone. "
         .. "Press Enter to keep an edit, or Escape to undo it. "
