@@ -98,7 +98,9 @@ WowUp 2.24.0 or later can install WTF from the repository URL, because the GitHu
 
 Let me know what you think! Questions, ideas, or bugs go in the comments.
 
-Dyre's AddOns are free. If you enjoy them, you can support them on Ko-fi: https://ko-fi.com/dyre_janelle
+Dyre's AddOns are free. If you enjoy them, you can support them on Ko-fi:
+
+[![Buy Me a Coffee at ko-fi.com](https://raw.githubusercontent.com/Dyres-Addons/DyresToolkit/main/artwork/kofi-button.png)](https://ko-fi.com/dyre_janelle)
 
 Source and issues (MIT): https://github.com/Dyres-Addons/WarlockToolsForever
 ```
