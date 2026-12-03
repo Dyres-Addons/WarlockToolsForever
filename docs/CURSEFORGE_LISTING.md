@@ -24,6 +24,29 @@ tested.
 
 Soul Shard cleanup, one-click stones, a DoT tracker, a Fear and Banish bar, procs, and reminders for Warlocks. For WoW: Forever and Classic Era.
 
+## Screenshots
+
+Upload the PNG files in the project's Images (Media) tab, each with its title
+and caption. CurseForge's support pages state no format for these images
+(only the logo must be a PNG), so use the PNGs. A file that starts with `../` is in another
+Dyre's AddOn's folder, next to this one under `src`.
+
+| File | Title | Caption |
+| --- | --- | --- |
+| artwork/screenshots/shard-counter-and-stones.png | Shard counter and Stones bar | Your Soul Shard count sits right above the Stones bar, with your Soulstone and Healthstone one click away. With Dyre's Buff Reminders installed, the Demon Armor icon above them glows when your armor is off. |
+| artwork/screenshots/healthstone-tooltip.png | One-click Healthstones | Left-click uses your Healthstone, right-click makes one, and middle-click uses your best one on yourself. The tooltip tells you what each click does right now. |
+| ../DyresToolkit/artwork/screenshots/stones-bar-column.png | Stones bar as a column | Unlock your frames and click the arrow on the Stones bar to switch it between a row and a column. |
+| artwork/screenshots/soul-shards-tooltip.png | Your shard limit | Hover the shard counter to see your shards and your limit. Right-click it to delete every shard above your limit. |
+| ../DyresBuffReminders/artwork/screenshots/demon-armor-reminder.png | Demon Armor reminder | With Dyre's Buff Reminders installed, your Demon Armor icon glows when your armor is off. Click it to put your armor back on. |
+| ../DyresDebuffTracker/artwork/screenshots/dots-and-dies.png | DoTs and DIES | With Dyre's Debuff Tracker installed, your DoTs show on the mob's nameplate, your target frame, and the tracker. DIES shows up when your DoTs will finish the mob, so you can stop casting and move on. |
+| ../DyresDebuffTracker/artwork/screenshots/fear-timers.png | Fear timers | Every mob you Fear gets a bar with its time left, your focus first, so you know when to Fear it again. |
+| ../DyresBuffReminders/artwork/screenshots/righteous-fury-warning.jpg | Warnings in a group | In a group where you aren't the tank, a message on screen tells you to turn off what could pull mobs off the tank. You get one for your Voidwalker's taunt on autocast, and this Paladin got one for Righteous Fury. |
+| ../DyresShieldsUp/artwork/screenshots/sacrifice-shield.png | Sacrifice shield | With Dyre's Shields Up installed, your Voidwalker's Sacrifice shows as a purple crescent beside you, with the amount it can still absorb. |
+| artwork/screenshots/settings-main.png | One settings page | Warlock Tools Forever's main page has an on and off switch for every part, from Soul Shards to Reminders, so you turn on only what you use. |
+| artwork/screenshots/settings-dot-tracker.png | Settings: DoT Tracker | With Dyre's Debuff Tracker installed, set up the DoT tracker right from Warlock Tools Forever's settings: the look, empty slots, and each panel's health text, frame, size, and the way it grows. |
+| artwork/screenshots/settings-crowd-control.png | Settings: Crowd Control | Keep the Fear and Banish macros, show timers on nameplates, pick the Banish marker, and choose which crowd control your group hears about. |
+| artwork/screenshots/settings-chimes.png | Settings: Chimes | With Dyre's Buff Reminders installed, a chime tells you when Death Coil, Howl of Terror, Shadow Ward, and your other cooldowns are ready. Pick a sound for each one. |
+
 ## Description
 
 Paste this with the description editor in Markdown mode. Pasted into the rich

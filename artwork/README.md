@@ -19,5 +19,46 @@ chrome --headless=new --hide-scrollbars --window-size=1024,1024 --force-device-s
 Use these files for project pages and distribution branding. Keep this directory
 out of the runtime release ZIP; the TOC uses a built-in client icon.
 
+## Screenshots
+
+In-game captures by the author on WoW: Forever, in `screenshots/` (listing
+titles and captions are in docs/CURSEFORGE_LISTING.md, which also lists the
+shots shared from Dyre's Toolkit, Dyre's Buff Reminders, Dyre's Debuff
+Tracker, Dyre's Shields Up, and Dyre's Threat and Combat Tools).
+
+- `screenshots/shard-counter-and-stones.png` (2026-11-27; the main gallery
+  image): a Warlock in an inn, the shard counter at 9 over the Stones bar
+  (1 Soulstone, 1 Healthstone), the Demon Armor reminder glowing above them,
+  and the action bars. Taken before 1.15.0: the bar has no Spellstone or
+  Firestone button yet.
+- `screenshots/healthstone-tooltip.png` (2026-11-27): close up, the
+  Healthstone tooltip (left-click use, right-click greyed "you already carry
+  every rank", middle-click use your best) over the Stones bar.
+- `screenshots/soul-shards-tooltip.png` (2026-11-27): the shard counter's
+  tooltip, "9 of 10 (manual limit)" and the right-click delete line, with
+  the Stones bar under it.
+- `screenshots/stones-settings.png` (2026-11-27): Options, Warlock Tools
+  Forever, Stones page. Taken before 1.15.0: its Spellstone and Firestone
+  rows say "(Coming soon)", while 1.15.0 has those buttons. The caption names
+  only the rows that are current; retake it on 1.15.0. Not in the listing
+  (Dyre, 2026-11-29: four settings pages instead).
+- `screenshots/settings-main.png` (2026-11-27; extra): the main page with its
+  nine on and off switches and the WTF tree open.
+- `screenshots/settings-dot-tracker.png` (2026-11-27): the DoT Tracker page
+  (Dyre's Debuff Tracker's settings shown in WTF): Theme Bars, Hide empty DoT
+  slots, and the Target panel's rows.
+- `screenshots/settings-crowd-control.png` (2026-11-27): the Crowd Control
+  page: control macros, nameplate timers, Banish marker, "Tell your group"
+  for Fear, Banish, Enslave Demon, Howl of Terror, and the bar sizes.
+- `screenshots/settings-chimes.png` (2026-11-27): the Chimes page (Dyre's
+  Buff Reminders' chimes shown in WTF), Death Coil to Inferno, each with a
+  sound.
+
+The Announce page (11-27 171051) is left out: it shows the old default texts
+that named the AddOn and the "sloth-like pace" line, removed on 2026-11-28.
+Retake it on the current version.
+
+Retake a screenshot when the feature it shows changes visibly.
+
 This artwork is covered by the repository's MIT License. Copyright (c) 2026
 Dyre. Include the applicable license notice with distributed copies.
