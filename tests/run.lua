@@ -4971,6 +4971,62 @@ test("widget: a profile copy places the Stones bar and lays it out from the prof
     local x, y = state.absCenter(bar)
     equal(math.abs(x - 400 * 0.8) < 0.01 and math.abs(y - 300 * 0.8) < 0.01, true, "the profile's place")
 end)
+-- Bar opacity (Toolkit 2.19.0 saves it in the widget's store, db.stones; a
+-- CurseForge player: the sliders "seem to be resetting or not saving").
+test("the Stones bar's opacity in and out of combat is kept and repaired", function()
+    local cases = {
+        {40, 40}, {0, 0}, {100, 100}, {42, 40}, {-20, 0}, {250, 100}, {"50", nil}, {0 / 0, nil}, {false, nil},
+    }
+    for _, case in ipairs(cases) do
+        local state = fixture({db = {stones = {opacityIn = case[1], opacityOut = case[1]}}})
+        equal(state.wtf.db.stones.opacityIn, case[2], "in " .. tostring(case[1]))
+        equal(state.wtf.db.stones.opacityOut, case[2], "out " .. tostring(case[1]))
+    end
+    local clean = fixture().wtf.SanitizeDB({stones = {opacityIn = 30, opacityOut = 70}})
+    equal(clean.stones.opacityIn, 30, "SanitizeDB keeps them")
+    equal(clean.stones.opacityOut, 70)
+end)
+test("widget: the Stones bar's opacity sliders save, survive a reload, and show in and out of combat", function()
+    local state = widgetFixture()
+    if not state.toolkit.BAR_OPACITY_VERSION then
+        return -- an older Toolkit copy: the test above covers the saved values
+    end
+    local out, inside
+    for variable, setting in pairs(state.settings) do
+        if variable:find("OPACITY_OUT", 1, true) then out = setting end
+        if variable:find("OPACITY_IN", 1, true) then inside = setting end
+    end
+    out:SetValue(60)
+    inside:SetValue(30)
+    equal(state.wtf.db.stones.opacityOut, 60)
+    equal(state.wtf.db.stones.opacityIn, 30)
+    local reloaded = widgetFixture({db = {stones = state.wtf.db.stones}})
+    local stones = reloaded.wtf.db.stones
+    equal(stones.opacityOut, 60, "kept after a reload")
+    equal(stones.opacityIn, 30)
+    local bar = reloaded.env.WarlockToolsForeverStones
+    equal(bar.alpha, 0.6, "out of combat")
+    reloaded.combat = true
+    reloaded.emit("PLAYER_REGEN_DISABLED")
+    equal(bar.alpha, 0.3, "in combat")
+    reloaded.combat = false
+    reloaded.emit("PLAYER_REGEN_ENABLED")
+    equal(bar.alpha, 0.6)
+end)
+test("profile: the Stones bar's opacity travels in the profile", function()
+    local state = profileFixture({db = {stones = {opacityIn = 25, opacityOut = 75}}})
+    local line = state.toolkitNS.profile:Export()
+    state.wtf.db.stones.opacityIn = 100
+    state.wtf.db.stones.opacityOut = 100
+    equal(state.toolkitNS.profile:Import(line), true)
+    equal(state.wtf.db.stones.opacityIn, 25)
+    equal(state.wtf.db.stones.opacityOut, 75)
+    local other = widgetFixture({profiles = true})
+    otherProfile(other, {stones = {opacityIn = 35, opacityOut = 65}})
+    equal(other.toolkitNS.profile:CopyFrom("Alt - Forever"), true)
+    equal(other.wtf.db.stones.opacityIn, 35, "a copy from another character")
+    equal(other.wtf.db.stones.opacityOut, 65)
+end)
 -- Short outline labels (Toolkit 2.20.0; Dyre: "you missed the soul shard widget").
 test("outline: with Toolkit 2.20.0, the shard counter's outline gets the toolkit's short label", function()
     local state = stonesFixture({toolkit = true, outlineLabel = true})

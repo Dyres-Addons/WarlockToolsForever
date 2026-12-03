@@ -577,7 +577,11 @@ Dyre's frame a Toolkit widget.
   before the place, as WTF did: an old save loads in the same place with no
   conversion and no move of saved data (tested against WTF's own path).
 - `stones.orientation`: "vertical", else nil (the toolkit's form), repaired
-  in SanitizeDB, in the profile part. The Stones page's "Layout" row is
+  in SanitizeDB, in the profile part. `stones.opacityIn` and
+  `stones.opacityOut` (Toolkit 2.19.0's "Opacity in combat" and "Opacity out
+  of combat", saved in the widget's store): kept by SanitizeDB as 0-100 step
+  5, else nil, in the profile part (Dyre, 2026-12-01: "Yes, fix all four";
+  SanitizeDB had dropped them at every load). The Stones page's "Layout" row is
   `AddBarLayoutSetting(page, nil, widget, {modify = StonesOn})`, under "Show
   the Stones bar" as the size is; only on the widget path.
 - On the widget path: "Stones bar size" calls `widget:SetSetting("scale")`,

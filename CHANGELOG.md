@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.15.1
+### Fixes
+- The Stones bar's **Opacity in combat** and **Opacity out of combat** now stay where you set them after a reload or relog. Before, they went back to full every time. Thanks to the player on CurseForge who spotted it!
+
 ## 1.15.0
 
 ### Features

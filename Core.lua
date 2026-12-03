@@ -339,6 +339,16 @@ local function SanitizePosition(position)
         x = position.x, y = position.y}
 end
 
+-- A bar opacity in percent, as Dyre's Toolkit's OpacityNumber clamps it
+-- (0-100, step 5), else nil.
+local function SanitizeOpacity(value)
+    if type(value) ~= "number" or value ~= value then
+        return nil
+    end
+    value = math.floor(value / 5 + 0.5) * 5
+    return math.max(0, math.min(100, value))
+end
+
 -- Announcement text: a non-empty line within the chat limit, else the default.
 function WTF.SanitizeAnnouncement(text, default)
     if type(text) ~= "string" then
@@ -390,6 +400,11 @@ function WTF.SanitizeDB(db)
         -- The bar's layout (1.14.0, Dyre's Toolkit 2.18.0's form): "vertical",
         -- else nil (a row).
         orientation = stones.orientation == "vertical" and "vertical" or nil,
+        -- The bar's "Opacity in combat" and "Opacity out of combat" (Dyre's
+        -- Toolkit 2.19.0 saves them in this store; Dyre, 2026-12-01: "Yes,
+        -- fix all four"), else nil (the toolkit's defaults).
+        opacityIn = SanitizeOpacity(stones.opacityIn),
+        opacityOut = SanitizeOpacity(stones.opacityOut),
         macros = stones.macros ~= false,
         remindSoulstone = stones.remindSoulstone ~= false,
         remindHealthstone = stones.remindHealthstone ~= false,
