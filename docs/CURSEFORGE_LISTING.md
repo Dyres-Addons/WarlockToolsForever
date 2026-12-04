@@ -90,7 +90,8 @@ WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseF
 ### Procs, reminders, and chimes, with Dyre's Buff Reminders installed
 - **Nightfall** and **Decimation** show arcs on your screen when they proc, with an optional sound, so you don't miss an instant Shadow Bolt or Soul Fire.
 - The **Demon Armor** reminder shows when your armor is off. Click it to cast your armor.
-- The **demon reminder** shows when you don't have a demon out. Click it to summon your last demon.
+- The **demon bar** shows when you don't have a demon out, with a button for each demon you know. One click summons the one you want.
+- **Soul Link** and **Demonic Sacrifice** reminders show once you have the talents. With a demon out, you see both: pick one and the other goes away. With Demonic Pact, the demon bar also shows after a sacrifice, and the demon you sacrificed is marked red.
 - In a group where you aren't the tank, a message warns you while your Voidwalker's Torment or Suffering is on autocast.
 - **Cooldown chimes** play a sound just before Death Coil, Howl of Terror, Shadow Ward, and other spells are ready again.
 - Counters show your Infernal Stones and Demonic Figurines.
