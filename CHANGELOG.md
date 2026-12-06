@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.16.0
+### Features
+- A new **Drain Life flash** page shows Dyre's Buff Reminders' Drain Life flash settings. With it on, an icon flashes while you channel Drain Life with your health at or above the percent you pick, so you know to stop and save your mana. You can also have it flash only when your mana is low. Its on and off switch is on WTF's main page with the others. Thanks to ShadowTech87 on CurseForge for the idea!
+
 ## 1.15.1
 ### Fixes
 - The Stones bar's **Opacity in combat** and **Opacity out of combat** now stay where you set them after a reload or relog. Before, they went back to full every time. Thanks to the player on CurseForge who spotted it!

@@ -60,7 +60,11 @@ their other classes ("virality"):
   live settings ("rows"); with the owner or its section missing, the toolkit
   draws the link ("link"); nil, the greyed note. Keys: DDT `tracker`, `dots`,
   `control`; DSU `shield`; DBR `chimes`, `procs`, `reminders` (no filters,
-  Dyre 2026-11-27: "Let's add all the Warlock procs/alerts and reminders");
+  Dyre 2026-11-27: "Let's add all the Warlock procs/alerts and reminders"),
+  and DBR `drainLife` (the Drain Life flash page, after Reminders; Dyre,
+  2026-12-06, on ShadowTech87's request: "It belongs in both, so we'll let DBR
+  build it, and then WTF will expose it"; not in a WTF release before DBR
+  ships it);
   the Procs page also draws DDT `cues` (Demonic Brand) after DBR's procs
   (`also`), with its own link and primer, and its master follows Procs on the
   top page. Page titles (Dyre: "let's use the same name consistently
