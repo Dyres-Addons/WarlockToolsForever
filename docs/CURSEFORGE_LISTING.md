@@ -81,7 +81,7 @@ WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseF
 - The **DoT tracker** shows your DoTs on your target, your focus, and every other mob you've DoTed. It covers your curse, Corruption, Immolate, Siphon Life, and your Bane, in the colors and order you pick.
 - **Nameplate dots** show you at a glance which mobs still need a DoT.
 - A block on the mob's health bar shows the damage your DoTs still have to deal. **DIES** shows up when that damage will finish the mob, so you can stop casting and move on.
-- The **smart curse** picks Tongues, Elements, or Weakness for the mob in front of you. It comes with a "! Curse" macro and a key binding.
+- With the **smart curse**, a plain click on the Curse slot casts Curse of the Elements. Hold Ctrl for Tongues, Shift for Recklessness, or Ctrl+Shift for Weakness. A letter on the slot shows the best curse for the mob: T for Tongues on a caster, else E or W. It comes with a "! Curse" macro and a key binding.
 - The **Fear and Banish bar** shows a timer for each mob you control, with optional timers under their nameplates.
 - The **! Fear**, **! Banish**, and **! Seduction** macros cast on the mob under your mouse, or on your target if there isn't one.
 - Your group can get a message when you Fear, Banish, Enslave Demon, or cast Howl of Terror.

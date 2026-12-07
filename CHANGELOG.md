@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.17.0
+### Features
+- Last night, I was in a dungeon and casting Recklessness was cumbersome, so I made it easier. The **smart curse** now gives every curse its own key: a plain click casts Curse of the Elements, Ctrl casts Tongues, Shift casts Recklessness, and Ctrl+Shift casts Weakness. It's the same on the Curse slot (with Curse slot click set to Smart curse), the "! Curse" macro, and the Smart curse key, so runners stop pulling the next pack. This needs Dyre's Toolkit 2.25.0 or later.
+
 ## 1.16.0
 ### Features
 - A new **Drain Life flash** page shows Dyre's Buff Reminders' Drain Life flash settings. With it on, an icon flashes while you channel Drain Life with your health at or above the percent you pick, so you know to stop and save your mana. You can also have it flash only when your mana is low. Its on and off switch is on WTF's main page with the others. Thanks to ShadowTech87 on CurseForge for the idea!
