@@ -31,6 +31,18 @@ Tracker, Dyre's Shields Up, and Dyre's Threat and Combat Tools).
   (1 Soulstone, 1 Healthstone), the Demon Armor reminder glowing above them,
   and the action bars. Taken before 1.15.0: the bar has no Spellstone or
   Firestone button yet.
+- `screenshots/dot-tracker-bars.png` (2026-12-08): a Warlock fighting a
+  Greymist Oracle: the target frame with its three DoT icons and a DIES
+  badge, and the DoT tracker (Dyre's Debuff Tracker) in the Bars look with no
+  row background and no border: the name and health bar with the striped
+  damage-to-come block and DIES ("76% | 398"), then Curse of the Elements,
+  Bane of Agony, and Corruption.
+- `screenshots/dot-tracker-compact.png` (2026-12-08): the same fight in the
+  DoT tracker's Compact look: the target frame with four DoT icons and DIES,
+  and one Compact row with DIES outside its left edge, the health bar with
+  the striped block ("71% | 408"), and four DoT icons with their times.
+  DIES outside the row needs Dyre's Toolkit 2.25.2: upload it once that is
+  released.
 - `screenshots/healthstone-tooltip.png` (2026-11-27): close up, the
   Healthstone tooltip (left-click use, right-click greyed "you already carry
   every rank", middle-click use your best) over the Stones bar.
