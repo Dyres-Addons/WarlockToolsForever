@@ -22,9 +22,9 @@ out of the runtime release ZIP; the TOC uses a built-in client icon.
 ## Screenshots
 
 In-game captures by the author on WoW: Forever, in `screenshots/` (listing
-titles and captions are in docs/CURSEFORGE_LISTING.md, which also lists the
-shots shared from Dyre's Toolkit, Dyre's Buff Reminders, Dyre's Debuff
-Tracker, Dyre's Shields Up, and Dyre's Threat and Combat Tools).
+titles and captions are in docs/CURSEFORGE_LISTING.md). Every shot in the
+listing is here, also the ones that show a companion AddOn's feature
+(Dyre, 2026-12-09: "everything is in one place for each addon").
 
 - `screenshots/shard-counter-and-stones.png` (2026-11-27; the main gallery
   image): a Warlock in an inn, the shard counter at 9 over the Stones bar
@@ -41,8 +41,15 @@ Tracker, Dyre's Shields Up, and Dyre's Threat and Combat Tools).
   DoT tracker's Compact look: the target frame with four DoT icons and DIES,
   and one Compact row with DIES outside its left edge, the health bar with
   the striped block ("71% | 408"), and four DoT icons with their times.
-  DIES outside the row needs Dyre's Toolkit 2.25.2: upload it once that is
-  released.
+  DIES outside the row needs Dyre's Toolkit 2.25.2 (released 2026-12-08).
+- `screenshots/dot-tracker-looks.png` (2026-12-08): the two shots above as
+  one composite, Bars over Compact, each with a gold title and a one-line
+  caption, on a dark background with a gold border (1143 x 696). The same
+  image as Dyre's Debuff Tracker's forever-warlock-tracker-looks.png.
+- `screenshots/demonic-brand.png` (2026-12-08, converted from Dyre's WebP):
+  Dyre's Debuff Tracker's red Demonic Brand pentagram over a Giant
+  Foreststrider's nameplate, with the nameplate dots, the DoT icons, and the
+  striped damage-to-come block on the plate; a second mob shows grey dots.
 - `screenshots/healthstone-tooltip.png` (2026-11-27): close up, the
   Healthstone tooltip (left-click use, right-click greyed "you already carry
   every rank", middle-click use your best) over the Stones bar.
@@ -65,6 +72,20 @@ Tracker, Dyre's Shields Up, and Dyre's Threat and Combat Tools).
 - `screenshots/settings-chimes.png` (2026-11-27): the Chimes page (Dyre's
   Buff Reminders' chimes shown in WTF), Death Coil to Inferno, each with a
   sound.
+
+Copies of shots from the companion AddOns' artwork (2026-12-09), the same
+pictures under the same names:
+
+- `screenshots/stones-bar-column.png`: the Stones bar as a column, from
+  Dyre's Toolkit.
+- `screenshots/demon-armor-reminder.png`: the Demon Armor reminder icon,
+  from Dyre's Buff Reminders.
+- `screenshots/dots-and-dies.png`: DoTs on the nameplate, the target frame,
+  and the tracker, with DIES, from Dyre's Debuff Tracker.
+- `screenshots/righteous-fury-warning.jpg`: the group warning on a Paladin,
+  from Dyre's Buff Reminders.
+- `screenshots/sacrifice-shield.png`: the Voidwalker's Sacrifice crescent,
+  from Dyre's Shields Up.
 
 The Announce page (11-27 171051) is left out: it shows the old default texts
 that named the AddOn and the "sloth-like pace" line, removed on 2026-11-28.

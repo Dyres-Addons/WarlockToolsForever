@@ -506,6 +506,12 @@ function WTF.ApplyProfile()
     WTF.RefreshGrid()
 end
 
+-- Dyre's Toolkit 2.26.0's "Copy layout from" copies only these paths, plus
+-- those of WTF's Toolkit widgets (the Stones bar). The shard counter is a
+-- RegisterMovable frame, so the Toolkit cannot find its place without this
+-- list (Dyre, 2026-12-10: "Yes, fix WTF too"). An older Toolkit ignores it.
+WTF.PROFILE_LAYOUT = {{"shards", "counterPosition"}, {"shards", "counterScale"}}
+
 -- Once, at login, before the modules build their frames, so a part copied
 -- while WTF was not loaded is written first. With a Toolkit older than 2.10.0
 -- (or none) nothing changes.
@@ -520,6 +526,7 @@ local function RegisterProfilePart()
         current = function() return WTF.db end,
         sanitize = function(settings) return WTF.SanitizeProfile(settings) end,
         characterKeys = WTF.PROFILE_CHARACTER_KEYS,
+        layout = WTF.PROFILE_LAYOUT,
         refresh = function() WTF.ApplyProfile() end,
     }) == true
 end

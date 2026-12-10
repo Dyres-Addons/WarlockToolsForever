@@ -47,14 +47,17 @@ local function IsSelfName(target)
     if not first then
         return false
     end
-    local myName, surnames = nil, {}
-    for _, read in ipairs({UnitName, UnitFullName}) do
+    local myName, surnames, lastName = nil, {}, false
+    for index, read in ipairs({UnitName, UnitFullName}) do
         if type(read) == "function" then
             local name, second = read("player")
             if not WTF.IsSecret(name) and type(name) == "string" and name ~= "" then
                 myName = myName or name
                 if not WTF.IsSecret(second) and type(second) == "string" and second ~= "" then
                     surnames[#surnames + 1] = Squash(second)
+                    -- UnitName("player") gives a second value only on
+                    -- Forever: your last name.
+                    lastName = lastName or index == 1
                 end
             end
         end
@@ -62,7 +65,14 @@ local function IsSelfName(target)
     if first ~= myName then
         return false
     end
-    if rest == "" or #surnames == 0 then
+    -- A first name alone is you only where names have no last name (Classic
+    -- Era: a name with no realm is your realm). On Forever another character
+    -- can share your first name (Dyre, 2026-12-09: "Every character has 2
+    -- names").
+    if rest == "" then
+        return not lastName
+    end
+    if #surnames == 0 then
         return true
     end
     local squashed = Squash(rest)
@@ -74,9 +84,19 @@ local function IsSelfName(target)
     return false
 end
 
+-- Your first name alone. On Forever it is no one's whole name, so a whisper
+-- to it could reach you; it is never whispered.
+local function IsOwnFirstName(target)
+    if WTF.IsSecret(target) or type(target) ~= "string" then
+        return false
+    end
+    local name = UnitName("player")
+    return not WTF.IsSecret(name) and target == name
+end
+
 local function SendChat(message, chatType, target)
     -- Never whisper yourself: the game shows it as sent and received.
-    if chatType == "WHISPER" and IsSelfName(target) then
+    if chatType == "WHISPER" and (IsSelfName(target) or IsOwnFirstName(target)) then
         return
     end
     local send = type(C_ChatInfo) == "table" and C_ChatInfo.SendChatMessage or SendChatMessage
@@ -208,27 +228,45 @@ local function UnitNames(unit)
 end
 
 -- Your target, if it is a friendly player other than you: its two names.
+-- By unit, never by name: another player can share your first name.
 local function FriendlyPlayerTarget()
     if not UnitExists("target") or not UnitIsPlayer("target") or not UnitIsFriend("player", "target") then
         return nil
     end
-    local name = UnitName("target")
-    if IsUsableTarget(name) then
-        return UnitNames("target")
+    local isYou = UnitIsUnit("target", "player")
+    if WTF.IsSecret(isYou) or isYou then
+        return nil
     end
+    return UnitNames("target")
 end
 
 WTF.FriendlyTargetNames = FriendlyPlayerTarget
+WTF.IsSelfName = IsSelfName
 
--- A name from a cast event ("First" or "First-Last"): both names, the last
--- name taken from your target when that is the player.
+-- A name from a cast event ("First Last", "First-Last", or "First"): its
+-- two names. A full name is taken as given, and your target's names only
+-- when the whole name matches. A first name alone takes your target's names
+-- when its first name matches, else stays as given.
 local function ResolveName(castName)
-    local first, surname = castName:match("^([^%-]+)%-?(.*)$")
-    if UnitExists("target") and UnitName("target") == first then
-        return UnitNames("target")
+    local first, rest = castName:match("^([^%s%-]+)[%s%-]*(.*)$")
+    if not first then
+        return castName, castName
     end
-    if surname ~= "" then
-        return first .. " " .. surname, castName
+    local targetName, targetLast = nil, nil
+    if UnitExists("target") then
+        targetName, targetLast = UnitName("target")
+        if WTF.IsSecret(targetName) or WTF.IsSecret(targetLast) then
+            targetName, targetLast = nil, nil
+        end
+    end
+    if rest ~= "" then
+        if targetName == first and type(targetLast) == "string" and Squash(targetLast) == Squash(rest) then
+            return UnitNames("target")
+        end
+        return first .. " " .. rest, first .. "-" .. Squash(rest)
+    end
+    if targetName == first then
+        return UnitNames("target")
     end
     return castName, castName
 end

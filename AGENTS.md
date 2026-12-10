@@ -477,6 +477,17 @@ announcements go with the Control bar (the 2026-10-30 decision).
   name, it must match UnitName's second value or UnitFullName's (which can be
   the realm), unless neither gives one. Secret names are never you. The cast
   target check (`IsSelf`) uses the same function.
+- Two names (Dyre, 2026-12-09: "Every character has 2 names, a first name
+  and a last name ... make sure every name either takes first-name +
+  last-name (forever), or name + realm (classic)"). A first name alone is you
+  only where UnitName("player") gives no second value (Classic Era); on
+  Forever it is no one's whole name, so it is never you, but it is still
+  never whispered (`IsOwnFirstName`). Your target is you by
+  `UnitIsUnit("target", "player")`, never by name (`FriendlyPlayerTarget`).
+  `ResolveName` takes a cast's "First Last", "First-Last", or "First": a full
+  name is used as given (whispered as "First-Last"), and your target's names
+  only when the whole name matches; a first name alone takes your target's
+  names when its first name matches. Stones' `IsYou` is `WTF.IsSelfName`.
 - The Healthstone gift whisper goes when the trade window opens
   (`TRADE_SHOW` within 10 s of the button's trade), to the friendly target
   named at the click, once, before WTF places the stone (author's choice:
@@ -556,6 +567,11 @@ WarlockToolsForeverDB, with no per-AddOn Profile section.
   import, and Defaults: `shards.instanceKeep`, `stones.soulstone`, and the
   eight crowd-control announce keys. They still appear in this character's
   saved copy and an export line, but never take effect elsewhere.
+- `layout` is `WTF.PROFILE_LAYOUT`: `shards.counterPosition` and
+  `shards.counterScale` (Toolkit 2.26.0 "Copy layout from"; Dyre,
+  2026-12-10: "Yes, fix WTF too"). The shard counter is a RegisterMovable
+  frame, not a Toolkit widget, so the Toolkit copies only these paths for
+  it; the Stones bar widget's paths the Toolkit finds itself.
 - `refresh` is `WTF.ApplyProfile` (no reload): the shard counter's scale,
   then place (`ApplyShardsProfile`); the Stones bar's scale, then place, out
   of combat (`ApplyStonesProfile`; in combat, at `PLAYER_REGEN_ENABLED`), and

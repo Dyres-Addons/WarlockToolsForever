@@ -34,7 +34,11 @@ local DyresToolkit = ns.toolkit
 --   key, label, color ("aarrggbb"), dot (false: shown, not a DoT), ids,
 --   names (matched by name only), cast (the spell a pinned slot recasts),
 --   lastUsed (recast the last one cast of the slot), dispelType and
---   excludeSlot (match your debuffs of that type, without that slot's).
+--   excludeSlot (match your debuffs of that type, without that slot's),
+--   rider (true: the DoT comes with a nuke, a stun, or crowd control, so you
+--   do not keep it up; Dyre, 2026-12-01: Mages read the tracker as "cast
+--   this on my target". An owner leaves riders out of its tracker unless
+--   the player asks for them; prediction still counts them).
 -- ranks: [spellID] = {family, damage over time, duration, level learned},
 --   base damage without spell power, for the first guess before ticks are
 --   learned; false: no base (no first guess). A nil duration: only the
@@ -52,7 +56,10 @@ local DyresToolkit = ns.toolkit
 --   (tracked on the control bar), marker (default raid marker), click (a
 --   row click recasts on your focus), plateTimer (a timer under the mob's
 --   nameplate), untargeted (no single target: announced only), single (only
---   one of yours can be up at a time: a new cast replaces the old mob's row).
+--   one of yours can be up at a time: a new cast replaces the old mob's row),
+--   durations ({[spellID] = seconds}: the control bar counts the time left
+--   down from the cast while no unit shows the mob, and drops the row once
+--   that rank's time is over).
 -- macros: name (exact; adopted by name, never a second copy), spell (the ID
 --   whose name is cast), known (the control key whose spells you must know),
 --   pet (the spell is your pet's: Spells.PetKnows), petFamily (the cast
@@ -194,8 +201,15 @@ DyresToolkit.ClassData = {
         -- WTF 1.4.1, Control.lua. Enslave Demon and Howl of Terror only
         -- announce: an enslaved demon is your pet, and Howl of Terror has no
         -- single target.
+        -- Fear is NOT single (Dyre, 2026-11-27: "Fear never worked on one mob
+        -- at a time. It's always multi-cast"; Wowhead's Forever data flags it
+        -- "The aura can only affect one target", which the game does not
+        -- follow): one row per feared mob. Its durations by rank are LCD's
+        -- (classAbilities.lua, Fear: 10, 15, 20 s; Dyre: rank 1 "is only 10
+        -- sec, and seems to break early a lot").
         control = {
-            {key = "fear", label = "Fear", ids = {5782, 6213, 6215}, longest = 20, bar = true, plateTimer = true},
+            {key = "fear", label = "Fear", ids = {5782, 6213, 6215}, longest = 20, bar = true, plateTimer = true,
+                durations = {[5782] = 10, [6213] = 15, [6215] = 20}},
             {key = "banish", label = "Banish", ids = {710, 18647}, longest = 30, bar = true, marker = 5,
                 click = true},
             {key = "enslave", label = "Enslave Demon", ids = {1098, 11725, 11726}},
@@ -214,10 +228,11 @@ DyresToolkit.ClassData = {
     MAGE = {
         -- The over-time part of each; all three start as they land (DIDA).
         dots = {
-            {key = "fireball", label = "Fireball", color = "ffff6633", dot = true, cast = 133, ids = IDs(FIREBALL)},
-            {key = "pyroblast", label = "Pyroblast", color = "ffffb31a", dot = true, cast = 11366,
+            {key = "fireball", label = "Fireball", color = "ffff6633", dot = true, rider = true, cast = 133,
+                ids = IDs(FIREBALL)},
+            {key = "pyroblast", label = "Pyroblast", color = "ffffb31a", dot = true, rider = true, cast = 11366,
                 ids = IDs(PYROBLAST)},
-            {key = "frostfire", label = "Frostfire Bolt", color = "ffbf99ff", dot = true, cast = 401502,
+            {key = "frostfire", label = "Frostfire Bolt", color = "ffbf99ff", dot = true, rider = true, cast = 401502,
                 ids = IDs(FROSTFIRE_BOLT)},
         },
         ranks = NoBase({fireball = FIREBALL, pyroblast = PYROBLAST, frostfire = FROSTFIRE_BOLT}),
@@ -245,14 +260,22 @@ DyresToolkit.ClassData = {
     },
     DRUID = {
         dots = {
+            -- A debuff you keep up, so first, as the Warlock's curse (Dyre,
+            -- 2026-12-09). No damage, so no family and no DIES share.
+            -- Faerie Fire, then Faerie Fire (Feral), Classic IDs
+            -- (Gortmeister on CurseForge, 2026-12-09).
+            {key = "faerie", label = "Faerie Fire", color = "ffff80e6", dot = true, cast = 770,
+                ids = {770, 778, 9749, 9907, 16857, 17390, 17391, 17392}},
             {key = "moonfire", label = "Moonfire", color = "ff9966ff", dot = true, cast = 8921, ids = IDs(MOONFIRE)},
             {key = "insect", label = "Insect Swarm", color = "ff99cc33", dot = true, cast = 5570,
                 ids = IDs(INSECT_SWARM)},
             -- Also on the crowd-control bar (lead decision 3: both).
-            {key = "roots", label = "Entangling Roots", color = "ff33aa55", dot = true, cast = 339, ids = IDs(ROOTS)},
+            {key = "roots", label = "Entangling Roots", color = "ff33aa55", dot = true, rider = true, cast = 339,
+                ids = IDs(ROOTS)},
             {key = "rake", label = "Rake", color = "ffe6a633", dot = true, cast = 1822, ids = IDs(RAKE)},
             {key = "rip", label = "Rip", color = "ffd93333", dot = true, cast = 1079, ids = IDs(RIP)},
-            {key = "pounce", label = "Pounce", color = "ffff8c66", dot = true, cast = 9005, ids = IDs(POUNCE)},
+            {key = "pounce", label = "Pounce", color = "ffff8c66", dot = true, rider = true, cast = 9005,
+                ids = IDs(POUNCE)},
             {key = "lacerate", label = "Lacerate", color = "ffcc6633", dot = true, cast = 414644,
                 ids = IDs(LACERATE)},
         },
@@ -283,6 +306,8 @@ DyresToolkit.ClassData = {
             {ids = IDs(LACERATE), what = "Lacerate (Forever only): which ID the debuff shows, its duration, and its "
                 .. "tick interval (3 s assumed)"},
             {ids = {9007, 9824, 9826}, what = "Pounce Bleed's debuff IDs on Forever (Era's, from LCD, assumed)"},
+            {ids = {770, 16857}, what = "Faerie Fire and Faerie Fire (Feral) on Forever: the debuff IDs (Classic's "
+                .. "assumed) and the 40 s duration"},
             {ids = {8921, 5570, 339, 1822, 1079, 9005, 2637}, what = FOREVER_DURATIONS},
         },
     },
@@ -323,7 +348,7 @@ DyresToolkit.ClassData = {
                 ids = IDs(SHADOW_WORD_PAIN)},
             {key = "plague", label = "Devouring Plague", color = "ff80994d", dot = true, cast = 2944,
                 ids = IDs(DEVOURING_PLAGUE)},
-            {key = "holyfire", label = "Holy Fire", color = "ffffe680", dot = true, cast = 14914,
+            {key = "holyfire", label = "Holy Fire", color = "ffffe680", dot = true, rider = true, cast = 14914,
                 ids = IDs(HOLY_FIRE)},
         },
         ranks = NoBase({pain = SHADOW_WORD_PAIN, plague = DEVOURING_PLAGUE, holyfire = HOLY_FIRE}),

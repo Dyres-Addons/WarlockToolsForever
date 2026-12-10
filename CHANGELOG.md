@@ -4,6 +4,11 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.17.1
+### Fixes
+- A player who shares your first name is no longer mistaken for you. Before, targeting another Dyre while you play Dyre could stop the Healthstone trade whisper, and a Soulstone on them could show as "you". Names now always use both the first and last name.
+- "Copy layout from" in Dyre's Toolkit now moves the shard counter and sets its size, like the Stones bar. Your shard limit and other settings stay as they are.
+
 ## 1.17.0
 ### Features
 - Last night, I was in a dungeon and casting Recklessness was cumbersome, so I made it easier. The **smart curse** now gives every curse its own key: a plain click casts Curse of the Elements, Ctrl casts Tongues, Shift casts Recklessness, and Ctrl+Shift casts Weakness. It's the same on the Curse slot (with Curse slot click set to Smart curse), the "! Curse" macro, and the Smart curse key, so runners stop pulling the next pack. This needs Dyre's Toolkit 2.25.0 or later.

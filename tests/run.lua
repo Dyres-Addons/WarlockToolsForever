@@ -4757,6 +4757,30 @@ test("profile: a copy from another character applies live and keeps this charact
     local saved = state.toolkitDB.profiles[PROFILE_KEY].parts.WarlockToolsForever
     equal(saved.shards.limit, 30, "this character's copy follows")
 end)
+test("profile: Copy layout from moves the shard counter and leaves the rest", function()
+    local state = profileFixture({db = {shards = {limit = 40, autoLimit = false, counterScale = 100}}})
+    if type(state.toolkitNS.profile.CopyLayoutFrom) ~= "function" then
+        return -- the Toolkit copy in tests/toolkit predates 2.26.0
+    end
+    local db = state.wtf.db
+    otherProfile(state, {
+        shards = {limit = 30, autoLimit = true, counterScale = 80,
+            counterPosition = {point = "CENTER", relativePoint = "BOTTOMLEFT", x = 40, y = 300}},
+    })
+    local ok, reload = state.toolkitNS.profile:CopyLayoutFrom("Alt - Forever")
+    equal(ok, true)
+    equal(#reload, 0, "no reload: WTF applies live")
+    equal(db.shards.counterScale, 80, "the counter's size is copied")
+    equal(db.shards.counterPosition.x, 40, "the counter's place is copied")
+    equal(db.shards.limit, 40, "the limit stays")
+    equal(db.shards.autoLimit, false, "the soul bag match stays")
+    local counter = state.wtf.shardCounter
+    equal(counter:GetScale(), 0.8, "the counter takes its new size at once")
+    local point, _, _, x, y = counter:GetPoint()
+    equal(point, "CENTER")
+    equal(x, 40, "and its new place")
+    equal(y, 300)
+end)
 test("profile: the moved settings and the notice stay with the character", function()
     local state = profileFixture({db = {tracker = {theme = "compact"}, predict = {color = "red"},
         control = {scale = 80}, announce = {fearGroupText = "Mine %T"}}})
@@ -5385,6 +5409,37 @@ test("never a whisper to yourself: Soulstone, summon, and Healthstone trade, in 
         equal(whispers(state), 2, "others still get the whisper")
     end
 end)
+test("a character with your first name is someone else: target, cast name, and Soulstone status", function()
+    -- Dyre, 2026-12-09: "Every character has 2 names, a first name and a last name."
+    local function whisperTargets(state)
+        local list = {}
+        for _, sent in ipairs(state.sent) do
+            if sent.chatType == "WHISPER" then list[#list + 1] = sent.target end
+        end
+        return table.concat(list, ",")
+    end
+    local state = fixture({group = "party", units = {
+        player = {name = "Locus", surname = "Stormshadow", player = true, friend = true, level = 20},
+        target = {name = "Locus", surname = "Brightwind", player = true, friend = true, level = 20}}})
+    local first, whisper = state.wtf.FriendlyTargetNames()
+    equal(first, "Locus Brightwind", "your target with your first name is a friendly player, not you")
+    equal(whisper, "Locus-Brightwind")
+    -- A cast at another Locus while this one is targeted: the cast's name, not the target's.
+    state.emit("UNIT_SPELLCAST_SENT", "player", "Locus Duskmantle", "a", 20707)
+    state.emit("UNIT_SPELLCAST_SUCCEEDED", "player", "a", 20707)
+    equal(whisperTargets(state), "Locus-Duskmantle", "First Last with a space whispers First-Last")
+    equal(state.wtf.db.stones.soulstone.name, "Locus Duskmantle", "saved as that Locus, not as you")
+    -- The targeted one by full name.
+    state.emit("UNIT_SPELLCAST_SENT", "player", "Locus Brightwind", "b", 20707)
+    state.emit("UNIT_SPELLCAST_SUCCEEDED", "player", "b", 20707)
+    equal(whisperTargets(state), "Locus-Duskmantle,Locus-Brightwind")
+    -- Yourself by full name: no whisper, and "you".
+    state.emit("UNIT_SPELLCAST_SENT", "player", "Locus Stormshadow", "c", 20707)
+    state.emit("UNIT_SPELLCAST_SUCCEEDED", "player", "c", 20707)
+    equal(whisperTargets(state), "Locus-Duskmantle,Locus-Brightwind")
+    equal(state.wtf.db.stones.soulstone.name, "you")
+end)
+
 test("debug_announce shows the spell names and the latest cast events", function()
     local state = fixture({group = "party"})
     state.emit("UNIT_SPELLCAST_SENT", "player", "", "ritual", 698)

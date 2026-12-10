@@ -957,9 +957,9 @@ local function DisplayName(castName)
     return (castName:gsub("%-", " "))
 end
 
+-- Your whole name, never the first name alone (Announce.lua's check).
 local function IsYou(castName)
-    local name = castName:match("^([^%-]+)")
-    return name == UnitName("player")
+    return type(WTF.IsSelfName) == "function" and WTF.IsSelfName(castName) == true
 end
 
 function WTF.OnStoneCast(event, ...)
