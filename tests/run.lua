@@ -625,6 +625,7 @@ local function fixture(options)
     env.IsInRaid = function() return state.group == "raid" end
     env.IsInGroup = function() return state.group ~= nil end
     env.GetZoneText = function() return state.zone or "Redridge Mountains" end
+    -- state.chatLocked: the game blocks AddOn chat (Forever, in some fights).
     env.C_ChatInfo = {SendChatMessage = function(message, chatType, _, target)
         -- As in client, an emote outside a key press or click is blocked.
         if (chatType == "SAY" and state.sayBlocked) or (chatType == "EMOTE" and not state.hardware) then
@@ -632,7 +633,8 @@ local function fixture(options)
             return
         end
         state.sent[#state.sent + 1] = {message = message, chatType = chatType, target = target}
-    end}
+    end,
+    InChatMessagingLockdown = function() return state.chatLocked == true end}
     env.hooksecurefunc = function(target, name, hook)
         local original = target[name]
         target[name] = function(...)
@@ -5244,6 +5246,14 @@ test("alone, only the whisper goes out", function()
     cast(state, 698, "Friend")
     equal(#state.sent, 1)
     equal(state.sent[1].chatType, "WHISPER")
+end)
+test("while the game blocks AddOn chat, a summon sends nothing and causes no blocked action", function()
+    local state = fixture({group = "party"})
+    local blocked = 0
+    state.chatLocked = true
+    state.env.C_ChatInfo.SendChatMessage = function() blocked = blocked + 1 end
+    cast(state, 698, "Friend")
+    equal(blocked, 0)
 end)
 test("failed casts, yourself, other spells, and secret targets announce nothing", function()
     local state = fixture({group = "party"})

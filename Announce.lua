@@ -99,6 +99,12 @@ local function SendChat(message, chatType, target)
     if chatType == "WHISPER" and (IsSelfName(target) or IsOwnFirstName(target)) then
         return
     end
+    -- Forever blocks chat from AddOns in some fights; a send then is
+    -- ADDON_ACTION_BLOCKED, so the line is dropped.
+    if type(C_ChatInfo) == "table" and type(C_ChatInfo.InChatMessagingLockdown) == "function"
+        and C_ChatInfo.InChatMessagingLockdown() == true then
+        return
+    end
     local send = type(C_ChatInfo) == "table" and C_ChatInfo.SendChatMessage or SendChatMessage
     announce.sending = chatType
     send(message, chatType, nil, target)
