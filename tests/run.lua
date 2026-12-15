@@ -5590,6 +5590,37 @@ test("the settings page has a module switch and a Soul Shards subpage", function
     equal(slider.step, 1)
     equal(slider.label, "right")
 end)
+test("the demon's whip: off by default, muted while on, at each login, and only WTF's own mute is undone", function()
+    local calls = {}
+    local globals = {MuteSoundFile = function(id) calls[#calls + 1] = "mute " .. id end,
+        UnmuteSoundFile = function(id) calls[#calls + 1] = "unmute " .. id end}
+    local state = fixture({globals = globals})
+    local setting = state.settings.WTF_MUTE_WHIP
+    equal(setting:GetValue(), false)
+    equal(setting.default, false)
+    equal(#calls, 0, "off: nothing is muted or unmuted")
+    setting:SetValue(true)
+    equal(state.wtf.db.demon.muteWhip, true)
+    equal(table.concat(calls, ","), "mute 561144,mute 567945,mute 567946,mute 567947")
+    setting:SetValue(true)
+    equal(#calls, 4, "once")
+    setting:SetValue(false)
+    equal(#calls, 8)
+    equal(calls[5], "unmute 561144")
+    -- A profile that has it on, then a login with it saved.
+    state.wtf.db.demon.muteWhip = true
+    state.wtf.ApplyProfile()
+    equal(#calls, 12)
+    equal(state.wtf.SanitizeDB({demon = {muteWhip = true}}).demon.muteWhip, true)
+    equal(state.wtf.SanitizeDB({demon = "damaged"}).demon.muteWhip, false)
+    calls = {}
+    fixture({globals = globals, db = {demon = {muteWhip = true}}})
+    equal(#calls, 4, "muted again at login")
+    local without = fixture()
+    equal(without.settings.WTF_MUTE_WHIP, nil, "no row on a client that cannot mute")
+    without.wtf.db.demon.muteWhip = true
+    without.wtf.ApplyWhipMute()
+end)
 test("every slider gets the Toolkit's gold mark at its real default; without AddDefaultTick, none and no error", function()
     local state = fixture({toolkit = true})
     local marked = {}

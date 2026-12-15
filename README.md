@@ -223,6 +223,13 @@ your zone.
   Healthstone whisper says: "Here's a Healthstone. Use it when your health
   runs low." Edit a text to say anything you like.
 
+## Your demon's whip
+
+**Mute the demon's whip**, on WTF's main settings page, silences the whip
+cracks of your Succubus or Incubus. It is off by default. Their voices stay.
+The game mutes sounds by file, so other whips with the same sounds go quiet
+too.
+
 ## Settings
 
 **Options → AddOns → Warlock Tools Forever** (or `/wtf`) has one switch per

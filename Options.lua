@@ -805,6 +805,11 @@ function WTF.InitializeOptions()
     Flag(category, "WTF_ANNOUNCE_ENABLED", "Announce", "announce", "enabled", true,
         "Tell your group and whisper the target when your Ritual of Summoning or a Soulstone use succeeds, "
             .. "and whisper the player when a Healthstone trade opens.")
+    if WTF.CanMuteWhip() then
+        Flag(category, "WTF_MUTE_WHIP", "Mute the demon's whip", "demon", "muteWhip", false,
+            "Silence the whip cracks of your Succubus or Incubus, and of any other whip that sounds the same.",
+            WTF.ApplyWhipMute)
+    end
     -- With Dyre's Toolkit, its own page has the unlock switch and the grid, for
     -- every Dyre's AddOn (author-approved: no second switch here); /wtf unlock
     -- and /wtf lock still work.

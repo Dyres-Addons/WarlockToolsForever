@@ -670,6 +670,17 @@ Dyre's frame a Toolkit widget.
   2 thick. Built on first unlock and rebuilt on `DISPLAY_SIZE_CHANGED` and
   `UI_SCALE_CHANGED`.
 
+## The demon's whip (Dyre, 2026-12-14)
+
+Dyre: "add an option that allows WTF to mute the succubus/incubus' whip
+sound." `db.demon.muteWhip` (default false, in the profile), the row
+`WTF_MUTE_WHIP` on the main page, Core.lua `WTF.ApplyWhipMute`: MuteSoundFile
+for `WTF.WHIP_SOUNDS` at login, on a change, and after a profile copy;
+UnmuteSoundFile only for what WTF muted. The IDs are from Wowhead's sound
+pages. 561144 (the Succubus's idle crack) is listed for her there on both
+clients; that the Incubus uses BullWhipHit (567945-567947) is inferred, and
+nothing is checked in client yet.
+
 ## Project structure
 
 - Runtime files: WarlockToolsForever.toc, Commands.lua, Core.lua, Layout.lua, Shards.lua, Stones.lua, Announce.lua, Probe.lua, Options.lua, loaded in

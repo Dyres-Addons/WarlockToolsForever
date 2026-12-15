@@ -80,8 +80,11 @@ WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseF
 - When you summon someone, Soulstone them, or trade them a Healthstone, WTF tells your group or whispers that player. You can edit every message or turn it off.
 - WTF emotes when you make a Healthstone or a Soulstone.
 
+### Your demon's whip
+- **Mute the demon's whip** stops your Succubus or Incubus from cracking that whip in your ear. It's off until you turn it on. Their voices stay, but other whips that use the same sounds go quiet too.
+
 ### DoTs and crowd control, with Dyre's Debuff Tracker installed
-- The **DoT tracker** shows your DoTs on your target, your focus, and every other mob you've DoTed. It covers your curse, Corruption, Immolate, Siphon Life, and your Bane, in the colors and order you pick.
+- The **DoT tracker** shows your DoTs on your target, your focus, and every other mob you've DoTed. It covers your curse, Corruption, Immolate, Siphon Life, and your Bane, in the colors and order you pick. Each DoT has its own Track checkbox, so you can leave out the ones you don't need.
 - **Nameplate dots** show you at a glance which mobs still need a DoT.
 - A block on the mob's health bar shows the damage your DoTs still have to deal. **DIES** shows up when that damage will finish the mob, so you can stop casting and move on.
 - With the **smart curse**, a plain click on the Curse slot casts Curse of the Elements. Hold Ctrl for Tongues, Shift for Recklessness, or Ctrl+Shift for Weakness. A letter on the slot shows the best curse for the mob: T for Tongues on a caster, else E or W. It comes with a "! Curse" macro and a key binding.

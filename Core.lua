@@ -416,6 +416,7 @@ function WTF.SanitizeDB(db)
         soulstone = soulstone and type(soulstone.name) == "string" and type(soulstone.ends) == "number"
             and {name = soulstone.name, ends = soulstone.ends} or nil,
     }
+    db.demon = {muteWhip = type(db.demon) == "table" and db.demon.muteWhip == true}
     local announce = type(db.announce) == "table" and db.announce or {}
     local cleanAnnounce = {
         enabled = announce.enabled ~= false,
@@ -446,6 +447,37 @@ function WTF.SanitizeDB(db)
     db.stones.locked = db.locked
     db.shards.counterLocked = db.locked
     return db
+end
+
+-- The Succubus's and Incubus's whip crack (Dyre, 2026-12-14: "add an option
+-- that allows WTF to mute the succubus/incubus' whip sound"). The game mutes
+-- sound files by ID and forgets them at logout, so this runs at each login. The
+-- IDs are from Wowhead's Forever and Classic sound pages: 561144
+-- SuccubusStand2A (kits 1121 and 7096, "SuccubusButtSlap" on Classic), the
+-- idle crack; 567945-567947 BullWhipHit3-1, the whip's hits (kits 3338, and
+-- 349143 beside the Incubus's own sounds). Every whip with these sounds goes
+-- quiet, not only your demon's: the game has no finer mute. Their voices stay.
+WTF.WHIP_SOUNDS = {561144, 567945, 567946, 567947}
+local whipMuted = false
+
+function WTF.CanMuteWhip()
+    return type(MuteSoundFile) == "function" and type(UnmuteSoundFile) == "function"
+end
+
+-- Unmutes only what WTF muted, so another AddOn's mute stays.
+function WTF.ApplyWhipMute()
+    local wanted = WTF.db.demon.muteWhip
+    if wanted == whipMuted or not WTF.CanMuteWhip() then
+        return
+    end
+    whipMuted = wanted
+    for _, id in ipairs(WTF.WHIP_SOUNDS) do
+        if wanted then
+            MuteSoundFile(id)
+        else
+            UnmuteSoundFile(id)
+        end
+    end
 end
 
 -- Dyre's Toolkit Profile (Toolkit 2.10.0; Dyre, 2026-11-17: "one place to go
@@ -503,6 +535,7 @@ end
 function WTF.ApplyProfile()
     WTF.ApplyShardsProfile()
     WTF.ApplyStonesProfile()
+    WTF.ApplyWhipMute()
     WTF.RefreshGrid()
 end
 
@@ -893,6 +926,7 @@ events:SetScript("OnEvent", function(self, event, loadedName)
     WTF.InitializeShards()
     WTF.InitializeStones()
     WTF.InitializeAnnounce()
+    WTF.ApplyWhipMute()
     WTF.InitializeProbe()
     WTF.InitializeOptions()
     JoinToolkit()
