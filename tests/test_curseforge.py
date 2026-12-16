@@ -167,6 +167,8 @@ class CurseForgeTests(unittest.TestCase):
                                                               {"slug": "dyres-debuff-tracker",
                                                                "type": "requiredDependency"},
                                                               {"slug": "weapon-skills-forever",
+                                                               "type": "optionalDependency"},
+                                                              {"slug": "dyres-threat-and-combat-tools",
                                                                "type": "optionalDependency"}]}})
         self.assertEqual(parts[1].get_filename(), self.archive.name)
         self.assertEqual(parts[1].get_content_type(), "application/zip")
@@ -210,7 +212,8 @@ class CurseForgeTests(unittest.TestCase):
                                  "dyres-shields-up": "requiredDependency",
                                  "dyres-buff-reminders": "requiredDependency",
                                  "dyres-debuff-tracker": "requiredDependency",
-                                 "weapon-skills-forever": "optionalDependency"})
+                                 "weapon-skills-forever": "optionalDependency",
+                                 "dyres-threat-and-combat-tools": "optionalDependency"})
 
     def test_strict_tag(self):
         for tag in ("0.1.0-beta", "v0.1.0", "vv0.1.0-beta", "v0.1.0-beta\n", "v../bad"):

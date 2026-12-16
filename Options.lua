@@ -184,7 +184,16 @@ local MOVED_PAGES = {
         what = "Reminders", section = "reminders",
         primer = "Dyre's Buff Reminders adds your reminders here: an icon when Demon Armor is missing (a click "
             .. "casts it), a warning when you have no demon out, and one when your Voidwalker's Torment is on "
-            .. "autocast in a group you don't tank. Install Dyre's Buff Reminders from CurseForge."},
+            .. "autocast in a group you don't tank. Install Dyre's Buff Reminders from CurseForge.",
+        -- Dyre, 2026-12-16: "the warlock pet taunt setting should also be
+        -- settable in Warlock Tools Forever". DCT gives that warning, so Dyre's
+        -- Buff Reminders' own row for it is greyed while DCT is loaded.
+        also = {variable = "WTF_MOVED_PET_TAUNT", addon = "DyresCombatTools",
+            owner = "Dyre's Threat and Combat Tools", section = "petTaunt", name = "Pet taunt warning",
+            button = "Open Threat and Combat settings", what = "the pet taunt warning",
+            primer = "Dyre's Threat and Combat Tools warns you when your pet's taunt is on autocast in a group "
+                .. "you don't tank, and adds a swing timer for your wand and threat warnings. Install Dyre's "
+                .. "Threat and Combat Tools from CurseForge."}},
     -- Dyre, 2026-12-06 (ShadowTech87's request): "It belongs in both, so we'll
     -- let DBR build it, and then WTF will expose it."
     {title = DRAIN_LIFE_TITLE, variable = "WTF_MOVED_DRAIN_LIFE", addon = "DyresBuffReminders",

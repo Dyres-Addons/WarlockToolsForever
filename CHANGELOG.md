@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.19.0
+### Features
+- The warning for your demon's taunt on autocast in a group can now be turned on or off right here, on the Reminders page. Needs Dyre's Threat and Combat Tools.
+
 ## 1.18.0
 ### Features
 - New **Mute the demon's whip** setting on WTF's main page, off by default. Turn it on and your Succubus or Incubus stops cracking that whip in your ear. Their voices stay. Other whips that use the same sounds go quiet too.

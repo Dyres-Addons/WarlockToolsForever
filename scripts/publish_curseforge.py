@@ -40,7 +40,9 @@ RELATIONS = {"projects": [{"slug": "dyres-toolkit", "type": "requiredDependency"
                           {"slug": "dyres-shields-up", "type": "requiredDependency"},
                           {"slug": "dyres-buff-reminders", "type": "requiredDependency"},
                           {"slug": "dyres-debuff-tracker", "type": "requiredDependency"},
-                          {"slug": "weapon-skills-forever", "type": "optionalDependency"}]}
+                          {"slug": "weapon-skills-forever", "type": "optionalDependency"},
+                          # The pet taunt warning's setting (1.19.0; Dyre: "add it as optional").
+                          {"slug": "dyres-threat-and-combat-tools", "type": "optionalDependency"}]}
 
 
 class PublishError(Exception):

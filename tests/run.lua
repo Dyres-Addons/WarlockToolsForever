@@ -2084,14 +2084,17 @@ local function allSections()
     local sections = {}
     for _, case in ipairs(SECTION_PAGES) do sections[case[2] .. "." .. case[3]] = true end
     sections["DyresDebuffTracker.cues"] = true
+    sections["DyresCombatTools.petTaunt"] = true
     return sections
 end
--- The sections in the top page's order: Dyre's Debuff Tracker's "cues" after Procs.
+-- The sections in the top page's order: Dyre's Debuff Tracker's "cues" after
+-- Procs, Dyre's Threat and Combat Tools' "petTaunt" after Reminders.
 local function masterOrder()
     local list = {}
     for _, case in ipairs(SECTION_PAGES) do
         list[#list + 1] = case
         if case[3] == "procs" then list[#list + 1] = {"Procs", "DyresDebuffTracker", "cues"} end
+        if case[3] == "reminders" then list[#list + 1] = {"Reminders", "DyresCombatTools", "petTaunt"} end
     end
     return list
 end
@@ -2104,7 +2107,8 @@ end
 test("sections: each moved page draws its owner's rows, passed through to the owner", function()
     local state = fixture({toolkit = true, sections = allSections(), nightfallOwner = "DyresShieldsUp",
         members = members({})})
-    equal(#state.toolkit.sectionCalls, #SECTION_PAGES + 1, "one section per page, and Demonic Brand on Procs")
+    equal(#state.toolkit.sectionCalls, #SECTION_PAGES + 2,
+        "one section per page, Demonic Brand on Procs, and the pet taunt warning on Reminders")
     equal(#state.toolkit.links, 0, "no links: the owners drew their rows")
     for _, case in ipairs(SECTION_PAGES) do
         local page = state.categories[case[1]]
@@ -2119,7 +2123,7 @@ test("sections: each moved page draws its owner's rows, passed through to the ow
         equal(call.opts.link.addon, case[2])
         contains(call.opts.link.tooltip, " settings for ")
         contains(call.opts.link.missing, "from CurseForge for")
-        equal(#page.headings, case[1] == "Procs" and 2 or 1, case[1] .. ": the owner's rows only")
+        equal(#page.headings, (case[1] == "Procs" or case[1] == "Reminders") and 2 or 1, case[1] .. ": the owner's rows only")
         equal(page.headings[1].ownerRow, true)
         equal(#page.initializers, 0, case[1] .. ": no WTF setting of its own")
     end
@@ -2145,7 +2149,8 @@ test("sections: an owner without its section gets the link, as before", function
     equal(shownNightfall(state).name, "Procs")
     state.SetNightfallOwner("DyresShieldsUp")
     equal(shownNightfall(state).name, "Nightfall arcs and sound")
-    equal(#state.toolkit.sectionCalls, #SECTION_PAGES, "every other page, and Demonic Brand, asked the toolkit")
+    equal(#state.toolkit.sectionCalls, #SECTION_PAGES + 1,
+        "every other page, Demonic Brand, and the pet taunt warning asked the toolkit")
     for _, call in ipairs(state.toolkit.sectionCalls) do
         equal(call.result, "link")
     end
@@ -2218,6 +2223,18 @@ test("names: the Procs page also draws Dyre's Debuff Tracker's Demonic Brand, wi
         equal(row.name == "Debuff Cues", false)
     end
 end)
+test("sections: the Reminders page also has Dyre's Threat and Combat Tools' pet taunt warning", function()
+    local state = fixture({toolkit = true, sections = allSections(), sectionsVersion = 3})
+    local calls = {}
+    for _, call in ipairs(state.toolkit.sectionCalls) do
+        if call.category == state.categories.Reminders then calls[#calls + 1] = call end
+    end
+    equal(#calls, 2)
+    equal(calls[1].opts.key, "reminders")
+    equal(calls[2].opts.addon .. "." .. calls[2].opts.key, "DyresCombatTools.petTaunt")
+    contains(calls[2].opts.primer, "Install Dyre's Threat and Combat Tools from CurseForge.")
+    equal(#calls[2].opts.primer <= 300, true)
+end)
 test("sections: an older toolkit (no AddSettingsSection) keeps the moved pages exactly as before", function()
     local state = fixture({toolkit = true, sections = allSections(), toolkitMissing = "AddSettingsSection"})
     equal(#state.toolkit.sectionCalls, 0)
@@ -2283,7 +2300,7 @@ local function callsWithPart(state, part)
 end
 test("parts: each owner's top switch is on WTF's top page, in the sub-pages' order; the rest on the sub-page", function()
     local state = fixture({toolkit = true, sections = allSections(), sectionsVersion = 3,
-        noMaster = {["DyresDebuffTracker.dots"] = true}})
+        noMaster = {["DyresDebuffTracker.dots"] = true, ["DyresCombatTools.petTaunt"] = true}})
     local main = state.categories["Warlock Tools Forever"]
     local masters = callsWithPart(state, "master")
     local order = masterOrder()
@@ -2299,7 +2316,7 @@ test("parts: each owner's top switch is on WTF's top page, in the sub-pages' ord
         equal(call.opts.filter, nil, case[1] .. ": the whole switch (procs: the proc engine's master)")
         if call.result then shown[#shown + 1] = case[2] .. "." .. case[3] .. ":master" end
     end
-    equal(#main.headings, #order - 1, "dots has no single top switch: nothing")
+    equal(#main.headings, #order - 2, "dots and the pet taunt warning have no top switch: nothing")
     for index, heading in ipairs(main.headings) do
         equal(heading.name, shown[index])
         equal(heading.position, 3, "after WTF's own three switches")

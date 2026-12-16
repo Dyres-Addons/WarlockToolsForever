@@ -296,7 +296,7 @@ class ReleaseTests(unittest.TestCase):
         toc = (ROOT / "WarlockToolsForever.toc").read_text(encoding="utf-8")
         listed = [line for line in toc.splitlines() if line and not line.startswith("#")]
         self.assertEqual(tuple(listed), builder.RUNTIME_FILES)
-        self.assertIn("## OptionalDeps: DyresToolkit, DyresShieldsUp, DyresBuffReminders, DyresDebuffTracker",
+        self.assertIn("## OptionalDeps: DyresToolkit, DyresShieldsUp, DyresBuffReminders, DyresDebuffTracker, DyresCombatTools",
                       toc.splitlines())
         self.assertNotIn("DyresSounds", toc)
 
