@@ -64,7 +64,10 @@ their other classes ("virality"):
   and DBR `drainLife` (the Drain Life flash page, after Reminders; Dyre,
   2026-12-06, on ShadowTech87's request: "It belongs in both, so we'll let DBR
   build it, and then WTF will expose it"; not in a WTF release before DBR
-  ships it);
+  ships it), then DBR `lowMana` and `lowHealth` (the Low mana warning and
+  Low health warning pages, after Drain Life flash; Dyre, 2026-12-16: every
+  AddOn that depends on DBR hosts them; both off by default in DBR; not in a
+  WTF release before DBR ships them);
   the Procs page also draws DDT `cues` (Demonic Brand) after DBR's procs
   (`also`), with its own link and primer, and its master follows Procs on the
   top page. Page titles (Dyre: "let's use the same name consistently
@@ -95,11 +98,15 @@ their other classes ("virality"):
   for WTF too). With `SETTINGS_SECTIONS_VERSION` 3 or later (`HasParts`), the
   top page has, after WTF's own switches, each moved section's top switch
   (`part = "master"`, no link or primer, in the sub-pages' order: DoT Tracker,
-  DoTs, Control, Shield display, Chimes, Procs, DDT's cues, Reminders; DBR's "procs"
+  DoTs, Control, Shield display, Chimes, Procs, DDT's cues, Reminders, DCT's
+  petTaunt, Drain Life flash; DBR's "procs"
   master is the proc engine's switch, Dyre 2026-11-27: "Add the Procs master
   switch", which turns every proc cue off); the
   toolkit adds nothing for a missing owner or a section with no
-  single top switch. Each sub-page asks for `part = "rest"`, with link and
+  single top switch. Low mana warning and Low health warning are `onPage`
+  (Dyre, 2026-12-17: off by default, and players would not look for the
+  switch on the top page): no top switch, and their sub-pages ask for the
+  whole section, with no `part`. Each other sub-page asks for `part = "rest"`, with link and
   primer; the owner greys those rows while its switch is off. Before 3, no
   part: each sub-page keeps its whole section. Several owners' top switches
   are named "Enable" on their own pages (DBR procs and chimes, DDT dots and

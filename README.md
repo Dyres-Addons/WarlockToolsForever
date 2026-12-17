@@ -36,11 +36,16 @@ The CurseForge app installs both with WTF. They copy your WTF settings for
 these features once, the first time they run on a character. If one is
 missing, WTF still works and says once at login to install it from
 CurseForge (or to enable it in the AddOn list). WTF's Shield display, Chimes,
-Procs, Reminders, and Drain Life flash settings pages show that AddOn's
+Procs, Reminders, Drain Life flash, Low mana warning, and Low health warning
+settings pages show that AddOn's
 settings, with the same names as on its own page: every Warlock proc, every
 Warlock reminder (Demon Armor, a missing demon, and the Voidwalker's taunt in
 a group), and the Drain Life flash (an icon while you channel Drain Life with
-your health at or above a set percent, and optionally your mana low). The Procs page also has Dyre's Debuff Tracker's Demonic Brand
+your health at or above a set percent, and optionally your mana low). The
+Low mana warning page tells you when your mana is low, on screen and with a
+sound when a fight starts; it is off until you turn it on. The Low health
+warning page does the same for your health, also off until you turn it on.
+The Procs page also has Dyre's Debuff Tracker's Demonic Brand
 settings. A change there is the same change as on that AddOn's own page. With an older Dyre's Toolkit or an older version
 of that AddOn, the page has a button that opens that AddOn's settings.
 While the AddOn is missing, a box on the page says what it would add. WTF

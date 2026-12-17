@@ -100,6 +100,8 @@ WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseF
 - **Soul Link** and **Demonic Sacrifice** reminders show once you have the talents. With a demon out, you see both: pick one and the other goes away. With Demonic Pact, the demon bar also shows after a sacrifice, and the demon you sacrificed is marked red.
 - In a group where you aren't the tank, a message warns you while your Voidwalker's Torment or Suffering is on autocast.
 - **Cooldown chimes** play a sound just before Death Coil, Howl of Terror, Shadow Ward, and other spells are ready again.
+- The **Drain Life flash** shows an icon while you channel Drain Life with your health already high, so you can stop and save your mana.
+- The **low mana warning** and **low health warning** tell you when your mana or health is low, on screen and with a sound when a fight starts. Both are off until you turn them on.
 - Counters show your Infernal Stones and Demonic Figurines.
 
 ### Shields, with Dyre's Shields Up installed

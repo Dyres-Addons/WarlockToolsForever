@@ -21,6 +21,8 @@ local CHIMES_TITLE = "Chimes"
 local REMINDERS_TITLE = "Reminders"
 local CONTROL_TITLE = "Control"
 local DRAIN_LIFE_TITLE = "Drain Life flash"
+local LOW_MANA_TITLE = "Low mana warning"
+local LOW_HEALTH_TITLE = "Low health warning"
 local UNAVAILABLE = "The AddOn settings page is unavailable on this client. Use /wtf shards for status."
 
 local REQUIRED_SETTINGS = {
@@ -205,6 +207,22 @@ local MOVED_PAGES = {
         primer = "Dyre's Buff Reminders adds the Drain Life flash here: an icon flashes while you channel "
             .. "Drain Life with your health at or above a set percent, so you can stop and save mana. Install "
             .. "Dyre's Buff Reminders from CurseForge."},
+    -- Dyre, 2026-12-16: the low mana and low health warnings, off by default,
+    -- in every AddOn that depends on Dyre's Buff Reminders. onPage: the whole
+    -- section, top switch too, stays on its page (Dyre, 2026-12-17: players
+    -- would not look for the switch on the top page).
+    {title = LOW_MANA_TITLE, variable = "WTF_MOVED_LOW_MANA", addon = "DyresBuffReminders", onPage = true,
+        owner = "Dyre's Buff Reminders", name = "Low mana warning", button = "Open Low mana settings",
+        what = "the low mana warning", section = "lowMana",
+        primer = "Dyre's Buff Reminders adds the low mana warning here: \"Low mana\" on screen, and a sound "
+            .. "when a fight starts, while your mana is at or below a set percent, so you can drink first. "
+            .. "Install Dyre's Buff Reminders from CurseForge."},
+    {title = LOW_HEALTH_TITLE, variable = "WTF_MOVED_LOW_HEALTH", addon = "DyresBuffReminders", onPage = true,
+        owner = "Dyre's Buff Reminders", name = "Low health warning", button = "Open Low health settings",
+        what = "the low health warning", section = "lowHealth",
+        primer = "Dyre's Buff Reminders adds the low health warning here: \"Low health\" on screen, and a sound "
+            .. "when a fight starts, while your health is at or below a set percent, so you can heal up first. "
+            .. "Install Dyre's Buff Reminders from CurseForge."},
 }
 
 -- The Dyre's AddOn that plays a proc with its arcs (1.10.1): the owner of the
@@ -410,7 +428,7 @@ end
 local function AddMovedSection(page, layout, moved)
     return WTF.toolkit.AddSettingsSection(page, layout, {addon = moved.addon, key = moved.section,
         host = SECTION_HOST, filter = moved.filter, link = LinkOptions(moved),
-        primer = HasPrimer() and moved.primer or nil, part = HasParts() and "rest" or nil})
+        primer = HasPrimer() and moved.primer or nil, part = HasParts() and not moved.onPage and "rest" or nil})
 end
 
 -- The owner's top switch on WTF's top page. With the owner missing, or a
@@ -420,6 +438,9 @@ end
 -- switch"), which turns every Warlock proc cue off. Its name is the one the
 -- owner gives. The Procs page's second section (Demonic Brand) follows it.
 local function AddMovedMaster(page, layout, moved)
+    if moved.onPage then
+        return
+    end
     WTF.toolkit.AddSettingsSection(page, layout, {addon = moved.addon, key = moved.section,
         host = SECTION_HOST, part = "master"})
     local also = Also(moved)

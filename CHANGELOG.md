@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.20.0
+### Features
+- New **Low mana warning** and **Low health warning** pages show Dyre's Buff Reminders' low mana and low health warnings. Each tells you on screen, and with a sound when a fight starts, when your mana or health is at or below the percent you pick. Both are off until you turn them on.
+
 ## 1.19.1
 ### Fixes
 - The Reminders page shows the switch for your demon's taunt warning once, not twice, when you have both Dyre's Buff Reminders 1.22.1 and Dyre's Threat and Combat Tools.
