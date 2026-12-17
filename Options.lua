@@ -186,11 +186,14 @@ local MOVED_PAGES = {
             .. "casts it), a warning when you have no demon out, and one when your Voidwalker's Torment is on "
             .. "autocast in a group you don't tank. Install Dyre's Buff Reminders from CurseForge.",
         -- Dyre, 2026-12-16: "the warlock pet taunt setting should also be
-        -- settable in Warlock Tools Forever". DCT gives that warning, so Dyre's
-        -- Buff Reminders' own row for it is greyed while DCT is loaded.
+        -- settable in Warlock Tools Forever". `unless`: from 1.22.1 Dyre's Buff
+        -- Reminders' own row, in "reminders", is the same switch, and its
+        -- "petTaunt" section says so; one switch per page then. Before it, or
+        -- without Dyre's Buff Reminders, this row is the one that works.
         also = {variable = "WTF_MOVED_PET_TAUNT", addon = "DyresCombatTools",
             owner = "Dyre's Threat and Combat Tools", section = "petTaunt", name = "Pet taunt warning",
             button = "Open Threat and Combat settings", what = "the pet taunt warning",
+            unless = {addon = "DyresBuffReminders", section = "petTaunt"},
             primer = "Dyre's Threat and Combat Tools warns you when your pet's taunt is on autocast in a group "
                 .. "you don't tank, and adds a swing timer for your wand and threat warnings. Install Dyre's "
                 .. "Threat and Combat Tools from CurseForge."}},
@@ -375,6 +378,16 @@ local function SectionRegistered(moved)
     return false
 end
 
+-- A page's second section, unless the first one's AddOn has its row already.
+local function Also(moved)
+    local also = moved.also
+    if also and also.unless and type(WTF.toolkit.SettingsSections) == "function"
+            and SectionRegistered(also.unless) then
+        return nil
+    end
+    return also
+end
+
 -- Toolkit 2.17.0's primer box (AddSettingsSection's `primer`, and
 -- AddSettingsPrimer). An older toolkit ignores the field; WTF passes it only
 -- with the function there.
@@ -409,8 +422,9 @@ end
 local function AddMovedMaster(page, layout, moved)
     WTF.toolkit.AddSettingsSection(page, layout, {addon = moved.addon, key = moved.section,
         host = SECTION_HOST, part = "master"})
-    if moved.also then
-        AddMovedMaster(page, layout, moved.also)
+    local also = Also(moved)
+    if also then
+        AddMovedMaster(page, layout, also)
     end
 end
 
@@ -438,9 +452,10 @@ local function AddMovedPage(parent, moved)
     AddOwnerRows(page, layout, moved)
     -- A second owner's section on the same page (the Procs page: Dyre's Debuff
     -- Tracker's Demonic Brand), with its own link and primer.
-    if moved.also and HasSections() then
-        if not AddMovedSection(page, layout, moved.also) then
-            AddMovedRow(page, layout, moved.also)
+    local also = HasSections() and Also(moved)
+    if also then
+        if not AddMovedSection(page, layout, also) then
+            AddMovedRow(page, layout, also)
         end
     end
 end

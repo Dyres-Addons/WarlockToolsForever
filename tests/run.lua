@@ -2235,6 +2235,17 @@ test("sections: the Reminders page also has Dyre's Threat and Combat Tools' pet 
     contains(calls[2].opts.primer, "Install Dyre's Threat and Combat Tools from CurseForge.")
     equal(#calls[2].opts.primer <= 300, true)
 end)
+test("sections: one pet taunt switch when Dyre's Buff Reminders' own row works", function()
+    local sections = allSections()
+    sections["DyresBuffReminders.petTaunt"] = true
+    local state = fixture({toolkit = true, sections = sections, sectionsVersion = 3})
+    local reminders = 0
+    for _, call in ipairs(state.toolkit.sectionCalls) do
+        equal(call.opts.key == "petTaunt", false, "no second switch, and no master for it")
+        if call.category == state.categories.Reminders then reminders = reminders + 1 end
+    end
+    equal(reminders, 1)
+end)
 test("sections: an older toolkit (no AddSettingsSection) keeps the moved pages exactly as before", function()
     local state = fixture({toolkit = true, sections = allSections(), toolkitMissing = "AddSettingsSection"})
     equal(#state.toolkit.sectionCalls, 0)

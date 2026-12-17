@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.19.1
+### Fixes
+- The Reminders page shows the switch for your demon's taunt warning once, not twice, when you have both Dyre's Buff Reminders 1.22.1 and Dyre's Threat and Combat Tools.
+
 ## 1.19.0
 ### Features
 - The warning for your demon's taunt on autocast in a group can now be turned on or off right here, on the Reminders page. Needs Dyre's Threat and Combat Tools.
