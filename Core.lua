@@ -236,7 +236,8 @@ end
 -- Per-character settings in WarlockToolsForeverDB, repaired on load so a
 -- damaged or older table can never break the AddOn.
 WTF.SHARD_LIMIT_MIN = 1
-WTF.SHARD_LIMIT_MAX = 60
+-- 200 (Dyre, 2026-12-18), from a raider who brings more than 60 into a 40-man raid.
+WTF.SHARD_LIMIT_MAX = 200
 WTF.DEFAULT_SHARD_LIMIT = 6
 -- The shard counter turns red at or below this. Two by default: one
 -- Soulstone, one Healthstone, and one summon take three shards.

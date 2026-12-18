@@ -4,6 +4,10 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.20.1
+### Features
+- Soul Shards: you can now set your shard limit as high as 200, up from 60, so you can bring a big stack into a 40-man raid and keep the shards Drain Soul makes there too. Thanks to a player on CurseForge for asking.
+
 ## 1.20.0
 ### Features
 - New **Low mana warning** and **Low health warning** pages show Dyre's Buff Reminders' low mana and low health warnings. Each tells you on screen, and with a sound when a fight starts, when your mana or health is at or below the percent you pick. Both are off until you turn them on.

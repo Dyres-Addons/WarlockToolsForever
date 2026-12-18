@@ -268,7 +268,7 @@ announcements go with the Control bar (the 2026-10-30 decision).
   deletes below the limit.
 - The limit: total slots of equipped soul bags (bag family bit 4), in any
   carried bag slot including the reagent slot (verified: a 14-slot soul bag
-  sat in bag 5), or 6 without one; or a manual limit (1-60). Turning the match
+  sat in bag 5), or 6 without one; or a manual limit (1-200; 60 before 1.20.1, Dyre 2026-12-18). Turning the match
   off keeps the current limit.
 - Carried bags only: the backpack to `NUM_TOTAL_EQUIPPED_BAG_SLOTS` (falling
   back to `NUM_BAG_SLOTS`), which includes the reagent bag; never the bank. On
