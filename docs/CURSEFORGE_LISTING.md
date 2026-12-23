@@ -59,11 +59,9 @@ Per-file changelogs need no manual text: each CI upload uses the version's
 `CHANGELOG.md` section, through `release-notes.md`.
 
 ```markdown
-**Installs with it:** Warlock Tools Forever comes with five of my other AddOns: Dyre's Toolkit, Dyre's Shields Up, Dyre's Buff Reminders, Dyre's Debuff Tracker, and Dyre's Sounds. The CurseForge app adds them for you. Each one does one job and works on every class.
-
 I play a Warlock, and I got tired of juggling a pile of separate AddOns and a bag full of Soul Shards just to do the basics well. **Warlock Tools Forever (WTF)** is my answer. It's one AddOn with one settings page, and it covers everything I use, from shard cleanup to DoT tracking to a warning when your Voidwalker is about to pull aggro off the tank.
 
-WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseForge app installs them with WTF, and you control all of it from WTF's settings. Each part has its own on and off switch on WTF's main page, so you turn on what you use and leave the rest off.
+Some of it comes from five of my other AddOns, and the CurseForge app installs all five with Warlock Tools Forever: Dyre's Toolkit, Dyre's Shields Up, Dyre's Buff Reminders, Dyre's Debuff Tracker, and Dyre's Sounds. Each one does one job well and works on every class that needs it, and Warlock Tools Forever brings them together as an integrated suite that gives Warlocks the tools they need for the best experience possible. The whole suite's settings show right on WTF's pages. Each part has its own on/off switch on WTF's main page, so you can turn on only what you want without disabling them in the AddOn list.
 
 ### Soul Shards
 - WTF deletes the extra shards that Drain Soul and Shadowburn create. Your limit matches your soul bags, or you can set your own.
