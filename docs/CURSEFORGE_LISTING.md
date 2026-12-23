@@ -59,6 +59,8 @@ Per-file changelogs need no manual text: each CI upload uses the version's
 `CHANGELOG.md` section, through `release-notes.md`.
 
 ```markdown
+**Installs with it:** Warlock Tools Forever comes with five of my other AddOns: Dyre's Toolkit, Dyre's Shields Up, Dyre's Buff Reminders, Dyre's Debuff Tracker, and Dyre's Sounds. The CurseForge app adds them for you. Each one does one job and works on every class.
+
 I play a Warlock, and I got tired of juggling a pile of separate AddOns and a bag full of Soul Shards just to do the basics well. **Warlock Tools Forever (WTF)** is my answer. It's one AddOn with one settings page, and it covers everything I use, from shard cleanup to DoT tracking to a warning when your Voidwalker is about to pull aggro off the tank.
 
 WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseForge app installs them with WTF, and you control all of it from WTF's settings. Each part has its own on and off switch on WTF's main page, so you turn on what you use and leave the rest off.
@@ -121,7 +123,7 @@ WTF does some of this itself, and my other Dyre's AddOns do the rest. The CurseF
 - `/warlocktools` does the same as `/wtf`, in case another AddOn already uses `/wtf`.
 
 ### What gets installed
-The CurseForge app installs Dyre's Toolkit, Dyre's Debuff Tracker, Dyre's Buff Reminders, and Dyre's Shields Up with WTF. If one of them is missing, WTF still works, tells you once at login what to install, and its settings page says what that AddOn would add. Weapon Skills Forever works well with WTF, but you don't need it.
+The CurseForge app installs Dyre's Toolkit, Dyre's Debuff Tracker, Dyre's Buff Reminders, and Dyre's Shields Up with WTF, and Dyre's Sounds with the last two. If one of them is missing, WTF still works, tells you once at login what to install, and its settings page says what that AddOn would add. Weapon Skills Forever works well with WTF, but you don't need it.
 
 ### Compatibility
 WTF is made for World of Warcraft: Forever 1.60.1, tested on build 70888. It also runs on Classic Era, where Forever-only parts such as Demonic Brand don't show. If a game update removes something WTF needs, WTF turns itself off and tells you in one chat line.
