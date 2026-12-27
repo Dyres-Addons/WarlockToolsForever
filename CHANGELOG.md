@@ -4,6 +4,12 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.21.0
+### Features
+- A new **Consumables** page shows Dyre's Buff Reminders' Consumables bar settings, the bar that counts your Infernal Stones and Demonic Figurines. Its on and off switch is on WTF's main page with the others, so you can turn the bar off right from WTF.
+- With Dyre's Buff Reminders 1.27.0, that page also has the new **Weapon oil** and **Well Fed** reminders.
+- Also with Dyre's Buff Reminders 1.27.0, the **Reminders** page has a **Soulstone warning**. When the Soulstone you put on someone has 1 minute left, you see a message and hear a sound, even in a fight. Thanks to edwin_isme619 on CurseForge for the idea!
+
 ## 1.20.1
 ### Features
 - Soul Shards: you can now set your shard limit as high as 200, up from 60, so you can bring a big stack into a 40-man raid and keep the shards Drain Soul makes there too. Thanks to a player on CurseForge for asking.

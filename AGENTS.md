@@ -64,8 +64,13 @@ their other classes ("virality"):
   and DBR `drainLife` (the Drain Life flash page, after Reminders; Dyre,
   2026-12-06, on ShadowTech87's request: "It belongs in both, so we'll let DBR
   build it, and then WTF will expose it"; not in a WTF release before DBR
-  ships it), then DBR `lowMana` and `lowHealth` (the Low mana warning and
-  Low health warning pages, after Drain Life flash; Dyre, 2026-12-16: every
+  ships it), DBR `consumables` (the Consumables page, after Drain Life
+  flash; Dyre, 2026-12-26, "yes" to a page after a player could not find how
+  to turn the bar off; DBR counts a Warlock's Infernal Stones and Demonic
+  Figurines; DBR 1.26.0 builds no rows with neither spell known, so the
+  toolkit draws the link, and 1.27.0 adds Well Fed, weapon oil, and weapon
+  stone rows, so the section always has rows), then DBR `lowMana` and `lowHealth` (the Low mana warning and
+  Low health warning pages, after Consumables; Dyre, 2026-12-16: every
   AddOn that depends on DBR hosts them; both off by default in DBR; not in a
   WTF release before DBR ships them);
   the Procs page also draws DDT `cues` (Demonic Brand) after DBR's procs
@@ -99,7 +104,7 @@ their other classes ("virality"):
   top page has, after WTF's own switches, each moved section's top switch
   (`part = "master"`, no link or primer, in the sub-pages' order: DoT Tracker,
   DoTs, Control, Shield display, Chimes, Procs, DDT's cues, Reminders, DCT's
-  petTaunt, Drain Life flash; DBR's "procs"
+  petTaunt, Drain Life flash, Consumables; DBR's "procs"
   master is the proc engine's switch, Dyre 2026-11-27: "Add the Procs master
   switch", which turns every proc cue off); the
   toolkit adds nothing for a missing owner or a section with no

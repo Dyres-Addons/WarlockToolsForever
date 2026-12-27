@@ -102,7 +102,9 @@ Some of it comes from five of my other AddOns, and the CurseForge app installs a
 - **Cooldown chimes** play a sound just before Death Coil, Howl of Terror, Shadow Ward, and other spells are ready again.
 - The **Drain Life flash** shows an icon while you channel Drain Life with your health already high, so you can stop and save your mana.
 - The **low mana warning** and **low health warning** tell you when your mana or health is low, on screen and with a sound when a fight starts. Both are off until you turn them on.
+- A **Soulstone warning** shows a message and plays a sound when the Soulstone you put on someone has 1 minute left, even in a fight, so you're ready to put up a new one. Thanks to edwin_isme619 on CurseForge for the idea.
 - Counters show your Infernal Stones and Demonic Figurines.
+- **Weapon oil** shows a red icon when you carry a wizard or mana oil and your weapon has none on. **Well Fed** does the same while you have no food buff, and it's off until you turn it on. Change them, or turn the whole bar off, on the **Consumables** page.
 
 ### Shields, with Dyre's Shields Up installed
 - The **shield display** is a crescent beside your character. It drains as your Shadow Ward, your Voidwalker's Sacrifice, or any other absorb takes damage.

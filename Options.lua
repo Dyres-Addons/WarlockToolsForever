@@ -21,6 +21,7 @@ local CHIMES_TITLE = "Chimes"
 local REMINDERS_TITLE = "Reminders"
 local CONTROL_TITLE = "Control"
 local DRAIN_LIFE_TITLE = "Drain Life flash"
+local CONSUMABLES_TITLE = "Consumables"
 local LOW_MANA_TITLE = "Low mana warning"
 local LOW_HEALTH_TITLE = "Low health warning"
 local UNAVAILABLE = "The AddOn settings page is unavailable on this client. Use /wtf shards for status."
@@ -184,9 +185,9 @@ local MOVED_PAGES = {
     {title = REMINDERS_TITLE, variable = "WTF_MOVED_REMINDER", addon = "DyresBuffReminders",
         owner = "Dyre's Buff Reminders", name = "Reminders", button = "Open Reminder settings",
         what = "Reminders", section = "reminders",
-        primer = "Dyre's Buff Reminders adds your reminders here: an icon when Demon Armor is missing (a click "
-            .. "casts it), a warning when you have no demon out, and one when your Voidwalker's Torment is on "
-            .. "autocast in a group you don't tank. Install Dyre's Buff Reminders from CurseForge.",
+        primer = "Dyre's Buff Reminders adds your reminders here: an icon when Demon Armor is missing, and "
+            .. "warnings when you have no demon out, your Soulstone is about to end, or your Voidwalker's Torment "
+            .. "is on autocast in a group you don't tank. Install Dyre's Buff Reminders from CurseForge.",
         -- Dyre, 2026-12-16: "the warlock pet taunt setting should also be
         -- settable in Warlock Tools Forever". `unless`: from 1.22.1 Dyre's Buff
         -- Reminders' own row, in "reminders", is the same switch, and its
@@ -207,6 +208,17 @@ local MOVED_PAGES = {
         primer = "Dyre's Buff Reminders adds the Drain Life flash here: an icon flashes while you channel "
             .. "Drain Life with your health at or above a set percent, so you can stop and save mana. Install "
             .. "Dyre's Buff Reminders from CurseForge."},
+    -- Dyre, 2026-12-26: "yes" to a Consumables page, after a player could not
+    -- find how to turn the bar off. Dyre's Buff Reminders counts a Warlock's
+    -- Infernal Stones and Demonic Figurines. DBR 1.26.0 builds no rows with
+    -- neither spell known, and the toolkit draws the link; 1.27.0 adds Well
+    -- Fed, weapon oil, and weapon stone rows, so the section always has rows.
+    {title = CONSUMABLES_TITLE, variable = "WTF_MOVED_CONSUMABLES", addon = "DyresBuffReminders",
+        owner = "Dyre's Buff Reminders", name = "Consumables", button = "Open Consumables settings",
+        what = "the Consumables bar", section = "consumables",
+        primer = "Dyre's Buff Reminders adds the Consumables bar here: a count of your Infernal Stones and "
+            .. "Demonic Figurines, and icons when your weapon has no wizard or mana oil or you have no food buff. "
+            .. "Install Dyre's Buff Reminders from CurseForge."},
     -- Dyre, 2026-12-16: the low mana and low health warnings, off by default,
     -- in every AddOn that depends on Dyre's Buff Reminders. onPage: the whole
     -- section, top switch too, stays on its page (Dyre, 2026-12-17: players

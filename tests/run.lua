@@ -1659,7 +1659,7 @@ test("player texts: link tooltips and notes say what they open, with no WTF vers
         equal(link.opts.tooltip:find("s's", 1, true), nil, "Dyre's Buff Reminders' settings")
     end
     local plain = fixture({toolkit = true, toolkitMissing = "AddSettingsLink"})
-    for _, title in ipairs({"Shield display", "Chimes", "Procs", "Reminders", "Drain Life flash", "Low mana warning",
+    for _, title in ipairs({"Shield display", "Chimes", "Procs", "Reminders", "Drain Life flash", "Consumables", "Low mana warning",
         "Low health warning", "DoT Tracker", "DoTs", "Control"}) do
         local note = plain.categories[title].initializers[1]
         equal(note.tooltip:find("WTF 1.", 1, true), nil, title)
@@ -1746,6 +1746,8 @@ test("the Shield, Cooldown Chimes, Alerts, and Demon Armor pages link to the Add
             "Install Dyre's Buff Reminders from CurseForge for Reminders."},
         {"Drain Life flash", "DyresBuffReminders", "Drain Life flash", "Open Drain Life settings",
             "Install Dyre's Buff Reminders from CurseForge for the Drain Life flash."},
+        {"Consumables", "DyresBuffReminders", "Consumables", "Open Consumables settings",
+            "Install Dyre's Buff Reminders from CurseForge for the Consumables bar."},
         {"Low mana warning", "DyresBuffReminders", "Low mana warning", "Open Low mana settings",
             "Install Dyre's Buff Reminders from CurseForge for the low mana warning."},
         {"Low health warning", "DyresBuffReminders", "Low health warning", "Open Low health settings",
@@ -2084,6 +2086,7 @@ local SECTION_PAGES = {
     {"Procs", "DyresBuffReminders", "procs"},
     {"Reminders", "DyresBuffReminders", "reminders"},
     {"Drain Life flash", "DyresBuffReminders", "drainLife"},
+    {"Consumables", "DyresBuffReminders", "consumables"},
     -- Dyre, 2026-12-17: the low warnings keep their switch on their own page.
     {"Low mana warning", "DyresBuffReminders", "lowMana", onPage = true},
     {"Low health warning", "DyresBuffReminders", "lowHealth", onPage = true},
@@ -2267,7 +2270,7 @@ local PRIMER_OWNERS = {DyresDebuffTracker = "Dyre's Debuff Tracker", DyresShield
     DyresBuffReminders = "Dyre's Buff Reminders"}
 local PRIMER_WORDS = {["DoT Tracker"] = "DIES", DoTs = "nameplates", Control = "\"! Seduction\"",
     ["Shield display"] = "Sacrifice", Chimes = "cooldown chimes", Procs = "Decimation",
-    Reminders = "Torment", ["Drain Life flash"] = "save mana",
+    Reminders = "Torment", ["Drain Life flash"] = "save mana", Consumables = "Infernal Stones",
     ["Low mana warning"] = "drink first", ["Low health warning"] = "heal up first"}
 test("primer: each moved page passes what its AddOn adds, and where to get it", function()
     local everyone = {}
