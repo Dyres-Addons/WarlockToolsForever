@@ -19,9 +19,10 @@ local CREATE_SOULSTONE_SPELL_ID = 693
 -- At most one stone creation emote per stone type a minute, so handing out
 -- stones stays quiet. In client an emote from the cast's success event was
 -- blocked, like Say outdoors, so it waits for your next key press or world
--- click, as shard deletion does, and is dropped if none comes soon.
+-- click, as shard deletion does, and is dropped if none comes soon. Say
+-- outdoors waits the same way (Dyre, 2026-12-27).
 local EMOTE_REPEAT_SECONDS = 60
-local EMOTE_INPUT_WAIT = 30
+local INPUT_WAIT = 30
 -- One summon announcement per ritual: its cast start and channel start can
 -- both arrive, seconds apart.
 local SUMMON_REPEAT_SECONDS = 10
@@ -111,6 +112,26 @@ local function SendChat(message, chatType, target)
     announce.sending = nil
 end
 
+-- For chat the game takes from an AddOn only during a key press or a click:
+-- sent at your next one, or dropped when none comes in time.
+local function SendOnNextInput(message, chatType)
+    local queued = GetTime()
+    WTF.RunOnNextInput(function()
+        if GetTime() - queued <= INPUT_WAIT then
+            SendChat(message, chatType)
+        end
+    end)
+end
+
+-- A dungeon or raid takes Say from a cast event; outdoors does not.
+local function SendGroup(message, channel)
+    if channel == "SAY" and not IsInInstance() then
+        SendOnNextInput(message, channel)
+    else
+        SendChat(message, channel)
+    end
+end
+
 -- "group" sends to your raid or party and nothing when you are alone.
 local function GroupChannel()
     if WTF.db.announce.channel == "say" then
@@ -153,7 +174,7 @@ local function Announce(kind, target, whisperTo)
     if settings[keys.group] then
         local channel = GroupChannel()
         if channel then
-            SendChat(WTF.FormatAnnouncement(settings[keys.group .. "Text"], target), channel)
+            SendGroup(WTF.FormatAnnouncement(settings[keys.group .. "Text"], target), channel)
         end
     end
     if settings[keys.whisper] then
@@ -182,12 +203,7 @@ local function Emote(kind)
         return
     end
     announce.lastEmote[kind] = now
-    local message = WTF.FormatAnnouncement(settings[switch .. "Text"], "")
-    WTF.RunOnNextInput(function()
-        if GetTime() - now <= EMOTE_INPUT_WAIT then
-            SendChat(message, "EMOTE")
-        end
-    end)
+    SendOnNextInput(WTF.FormatAnnouncement(settings[switch .. "Text"], ""), "EMOTE")
 end
 
 local function KindOf(spellID)
@@ -305,8 +321,8 @@ end
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", function(_, event, unit, first, second, third)
     if event == "ADDON_ACTION_BLOCKED" then
-        -- Saying something outdoors needs a key press or click; cast events
-        -- are not one, so SAY can be refused.
+        -- Say and emotes wait for a key press or click where the game needs
+        -- one; a message it still refuses is reported once.
         local chatType = announce.sending
         if unit == addonName and announce.probing then
             announce.probeBlocked = true

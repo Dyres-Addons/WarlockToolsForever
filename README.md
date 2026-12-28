@@ -217,7 +217,9 @@ messages has its own switch and text in **Options → AddOns → Warlock Tools F
 your zone.
 
 - Group messages go to your raid, else your party, and nothing when you are
-  alone. You can choose Say instead, but the game may block it outdoors.
+  alone. You can choose Say instead. Outdoors, the game takes Say from an
+  AddOn only while you press a key or click, so the message goes out with your
+  next one.
 - The summon whisper names your zone and asks the target to accept the
   summon.
 - The Soulstone whisper tells the target they can come back to life where

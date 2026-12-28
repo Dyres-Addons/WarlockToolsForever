@@ -188,8 +188,8 @@ the automated test method, and the in-client checklist.
 7. Forever's Create Soulstone and Create Healthstone spell IDs, stone item IDs,
    and Healthstone level requirements (`/wtf debug_stones`); the tables hold
    Classic's IDs.
-8. Whether Say from a cast event is blocked outdoors, and which actions block
-   accepting a summon (flying, trading, combat, death).
+8. Which actions block accepting a summon
+   (flying, trading, combat, death).
 
 ## Automated tests
 
@@ -314,6 +314,9 @@ and printing.
       whisper. On yourself: nothing. No default text names the AddOn.
 - [ ] Create a Healthstone outdoors, then press a key: one emote; a second
       within a minute stays quiet. The same for a Soulstone.
+- [ ] With Say chosen, outdoors: Ritual of Summoning and a Soulstone on someone
+      each send the Say line at the next key press or click, with no "blocked"
+      message. In a dungeon the line goes out at once.
 - [ ] The Announce page edits, Enter and Escape, switches, the Say choice, and
       Defaults work and survive `/reload`.
 - [ ] Unlocked: the grid covers the screen under every frame, red lines

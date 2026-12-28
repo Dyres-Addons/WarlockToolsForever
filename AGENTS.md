@@ -479,8 +479,10 @@ announcements go with the Control bar (the 2026-10-30 decision).
   (`OLD_ANNOUNCE_DEFAULTS`, credited or not) become the new defaults at
   login; a player's own text stays. A test fails if a default names the
   AddOn. Group means raid, else
-  party, else nothing; Say is optional. SAY outdoors needs a hardware event and
-  the success event is not one, so a blocked Say is reported once.
+  party, else nothing; Say is optional. SAY outdoors (not `IsInInstance()`)
+  needs a hardware event and a cast event is not one, so it waits for the next
+  key press or world click, at most 30 s, as the emotes do (Dyre, 2026-12-27);
+  a Say that is still blocked is reported once.
 - Never a whisper to yourself (1.13.0; Dyre, 2026-11-27: a Soulstone on
   himself, "Locus Stormshadow", was whispered to him and shown as sent and
   received). Announce.lua's SendChat drops every WHISPER whose target

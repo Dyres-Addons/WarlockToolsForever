@@ -4,6 +4,11 @@ Player-facing changes for each Warlock Tools Forever release, newest first. The
 release builder copies the section for the TOC version into the GitHub release
 notes and the CurseForge changelog, and fails if that section is missing.
 
+## 1.21.1
+### Fixes
+
+- Ritual of Summoning and Soulstone messages sent with Say no longer get blocked outdoors. The game only lets AddOns use Say there while you press a key or click, so the message now goes out with your next key press or click. In dungeons and raids it still goes out at once, and whispers and group messages are the same as before.
+
 ## 1.21.0
 ### Features
 - A new **Consumables** page shows Dyre's Buff Reminders' Consumables bar settings, the bar that counts your Infernal Stones and Demonic Figurines. Its on and off switch is on WTF's main page with the others, so you can turn the bar off right from WTF.

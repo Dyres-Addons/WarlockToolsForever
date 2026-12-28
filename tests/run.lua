@@ -627,8 +627,9 @@ local function fixture(options)
     env.GetZoneText = function() return state.zone or "Redridge Mountains" end
     -- state.chatLocked: the game blocks AddOn chat (Forever, in some fights).
     env.C_ChatInfo = {SendChatMessage = function(message, chatType, _, target)
-        -- As in client, an emote outside a key press or click is blocked.
-        if (chatType == "SAY" and state.sayBlocked) or (chatType == "EMOTE" and not state.hardware) then
+        -- As in client, an emote, or Say outdoors, is blocked outside a key
+        -- press or click.
+        if (chatType == "SAY" and (state.sayBlocked or not (state.hardware or state.inInstance))) or (chatType == "EMOTE" and not state.hardware) then
             state.emit("ADDON_ACTION_BLOCKED", "WarlockToolsForever", "UNKNOWN()")
             return
         end
@@ -5513,16 +5514,46 @@ test("each message has its own switch, and the module switch silences all", func
     cast(state, 20707, "Friend")
     equal(#state.sent, 1)
 end)
-test("Say sends to SAY, and a blocked Say is reported once", function()
+test("Say outdoors goes out at your next key press or click, and in a dungeon at once", function()
+    local state = fixture({db = {announce = {channel = "say", summonWhisper = false, soulstoneWhisper = false}}})
+    state.clear()
+    cast(state, 698, "Friend")
+    equal(#state.sent, 0, "not from the cast event, which the game blocks")
+    state.press()
+    state.press()
+    equal(#state.sent, 1, "once")
+    equal(state.sent[1].chatType, "SAY")
+    contains(state.sent[1].message, "Friend")
+    cast(state, 20707, "Friend")
+    state.click()
+    equal(#state.sent, 2, "a Soulstone, at a click")
+    state.now = state.now + 30
+    cast(state, 698, "Friend")
+    state.now = state.now + 31
+    state.press()
+    equal(#state.sent, 2, "dropped when no key press came soon")
+    state.inInstance = true
+    cast(state, 698, "Friend")
+    equal(#state.sent, 3, "in a dungeon, with no key press")
+    equal(#state.messages, 0, "nothing was blocked")
+end)
+test("the whisper does not wait for the Say line", function()
     local state = fixture({db = {announce = {channel = "say"}}})
     cast(state, 698, "Friend")
-    equal(state.sent[1].chatType, "SAY")
+    equal(#state.sent, 1)
+    equal(state.sent[1].chatType, "WHISPER")
+    state.press()
+    equal(state.sent[2].chatType, "SAY")
+end)
+test("a Say the game still blocks is reported once", function()
+    local state = fixture({db = {announce = {channel = "say"}}})
     state.sayBlocked = true
     state.clear()
+    cast(state, 698, "Friend")
+    state.press()
     state.now = state.now + 30
     cast(state, 698, "Friend")
-    state.now = state.now + 30
-    cast(state, 698, "Friend")
+    state.press()
     equal(#state.messages, 1)
     contains(state.last(), "blocked the Say announcement")
 end)

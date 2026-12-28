@@ -743,7 +743,7 @@ local function CreateAnnouncePage()
     channelLabel:SetPoint("TOPLEFT", help, "BOTTOMLEFT", 0, -16)
     local previous = channelLabel
     for _, choice in ipairs({{value = "group", label = "Raid or party (nothing when alone)"},
-        {value = "say", label = "Say (the game may block it outdoors)"}}) do
+        {value = "say", label = "Say (outdoors, at your next key press or click)"}}) do
         local radio = CheckButton(content, "UIRadioButtonTemplate", choice.label)
         radio:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 0, -6)
         radio.value = choice.value
